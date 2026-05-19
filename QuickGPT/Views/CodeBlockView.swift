@@ -14,7 +14,7 @@ struct CodeBlockView: NSViewRepresentable {
         let textView = NSTextView()
         textView.isEditable = false
         textView.isSelectable = true
-        textView.backgroundColor = NSColor(white: 0, alpha: 0.3)
+        textView.backgroundColor = NSColor(white: 0, alpha: 0.42)
         textView.textContainerInset = NSSize(width: 14, height: 10)
         textView.font = NSFont.monospacedSystemFont(ofSize: 12, weight: .regular)
         textView.textColor = NSColor(red: 0.71, green: 0.82, blue: 1.0, alpha: 0.85)

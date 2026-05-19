@@ -26,7 +26,12 @@ struct OverlayView: View {
                 }
             }
         }
-        .background(.ultraThinMaterial)
+        .background {
+            ZStack {
+                Rectangle().fill(.ultraThinMaterial)
+                Rectangle().fill(Color.black.opacity(0.38))
+            }
+        }
         .clipShape(RoundedRectangle(cornerRadius: 20))
         .environment(\.colorScheme, .dark)
         .frame(width: 720)
@@ -56,8 +61,8 @@ struct GlassDivider: View {
         Rectangle()
             .fill(
                 LinearGradient(
-                    colors: [.clear, Color.white.opacity(0.12), Color.white.opacity(0.14),
-                             Color.white.opacity(0.12), .clear],
+                    colors: [.clear, Color.white.opacity(0.18), Color.white.opacity(0.22),
+                             Color.white.opacity(0.18), .clear],
                     startPoint: .leading,
                     endPoint: .trailing
                 )
@@ -84,13 +89,13 @@ private struct ChatModeHeader: View {
             .padding(.vertical, 3)
             .background(
                 Capsule()
-                    .fill(Color(red: 0.39, green: 0.63, blue: 1.0).opacity(0.12))
-                    .overlay(Capsule().stroke(Color(red: 0.39, green: 0.63, blue: 1.0).opacity(0.22), lineWidth: 1))
+                    .fill(Color(red: 0.39, green: 0.63, blue: 1.0).opacity(0.18))
+                    .overlay(Capsule().stroke(Color(red: 0.39, green: 0.63, blue: 1.0).opacity(0.32), lineWidth: 1))
             )
             Spacer()
             Button("Clear ×") { onClear() }
                 .font(.system(size: 11))
-                .foregroundStyle(Color.white.opacity(0.2))
+                .foregroundStyle(Color.white.opacity(0.6))
                 .buttonStyle(.plain)
         }
         .padding(.horizontal, 20)

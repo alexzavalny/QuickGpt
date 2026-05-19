@@ -38,13 +38,13 @@ struct ResponseView: View {
                 } label: {
                     Image(systemName: copied ? "checkmark" : "doc.on.doc")
                         .font(.system(size: 11))
-                        .foregroundStyle(copied ? Color.green.opacity(0.9) : Color.white.opacity(0.5))
+                        .foregroundStyle(copied ? Color.green.opacity(0.9) : Color.white.opacity(0.65))
                         .frame(width: 24, height: 24)
-                        .background(Color.white.opacity(isHovered ? 0.12 : 0.05))
+                        .background(Color.white.opacity(isHovered ? 0.18 : 0.1))
                         .clipShape(RoundedRectangle(cornerRadius: 6))
                 }
                 .buttonStyle(.plain)
-                .opacity(isHovered || copied ? 1 : 0.25)
+                .opacity(isHovered || copied ? 1 : 0.45)
                 .animation(.easeInOut(duration: 0.15), value: isHovered)
                 .padding(8)
                 .onHover { isHovered = $0 }
@@ -65,7 +65,7 @@ struct MarkdownView: View {
                 case .prose(let s):
                     Text(attributed(s))
                         .font(.system(size: 14))
-                        .foregroundStyle(Color.white.opacity(0.78))
+                        .foregroundStyle(Color.white.opacity(0.92))
                         .lineSpacing(4)
                         .textSelection(.enabled)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -73,11 +73,11 @@ struct MarkdownView: View {
                     CodeBlockView(code: c)
                         .frame(maxWidth: .infinity)
                         .frame(minHeight: 40)
-                        .background(Color.black.opacity(0.3))
+                        .background(Color.black.opacity(0.42))
                         .clipShape(RoundedRectangle(cornerRadius: 8))
                         .overlay(
                             RoundedRectangle(cornerRadius: 8)
-                                .stroke(Color.white.opacity(0.08), lineWidth: 1)
+                                .stroke(Color.white.opacity(0.14), lineWidth: 1)
                         )
                 }
             }
@@ -145,7 +145,7 @@ struct MarkdownView: View {
     private func inlineCode(_ s: String) -> AttributedString {
         var a = AttributedString(s)
         a.font = .system(size: 12).monospaced()
-        a.backgroundColor = .init(nsColor: NSColor(white: 0, alpha: 0.25))
+        a.backgroundColor = .init(nsColor: NSColor(white: 0, alpha: 0.35))
         return a
     }
 }

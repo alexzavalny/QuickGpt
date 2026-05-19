@@ -26,14 +26,23 @@ struct InputBar: View {
             }
             .frame(width: 22, height: 22)
 
-            TextField("Ask anything…", text: $text)
-                .textFieldStyle(.plain)
-                .font(.system(size: 15))
-                .foregroundStyle(store.isStreaming ? Color.white.opacity(0.45) : Color.white.opacity(0.9))
-                .tint(Color(red: 0.47, green: 0.71, blue: 1.0))
-                .focused($isFocused)
-                .disabled(store.isStreaming)
-                .onSubmit { handleSubmit() }
+            ZStack(alignment: .leading) {
+                if text.isEmpty {
+                    Text("Ask anything…")
+                        .font(.system(size: 15))
+                        .foregroundStyle(Color.white.opacity(0.55))
+                        .allowsHitTesting(false)
+                }
+
+                TextField("", text: $text)
+                    .textFieldStyle(.plain)
+                    .font(.system(size: 15))
+                    .foregroundStyle(store.isStreaming ? Color.white.opacity(0.55) : Color.white.opacity(0.95))
+                    .tint(Color(red: 0.47, green: 0.71, blue: 1.0))
+                    .focused($isFocused)
+                    .disabled(store.isStreaming)
+                    .onSubmit { handleSubmit() }
+            }
 
             if store.isStreaming {
                 LoadingDots()
@@ -109,8 +118,8 @@ private struct HintBar: View {
 
     private func hintPill(_ key: String, _ label: String) -> some View {
         HStack(spacing: 3) {
-            Text(key).font(.system(size: 11, weight: .medium)).foregroundStyle(Color.white.opacity(0.35))
-            Text(label).font(.system(size: 11)).foregroundStyle(Color.white.opacity(0.22))
+            Text(key).font(.system(size: 11, weight: .medium)).foregroundStyle(Color.white.opacity(0.65))
+            Text(label).font(.system(size: 11)).foregroundStyle(Color.white.opacity(0.55))
         }
     }
 }

@@ -4,6 +4,8 @@ import SwiftUI
 
 @MainActor
 final class WindowManager {
+    private static let topMargin: CGFloat = 48
+
     private(set) var panel: QuickGPTPanel
     private(set) var isVisible: Bool = false
     nonisolated(unsafe) private var heightObserver: NSObjectProtocol?
@@ -33,7 +35,7 @@ final class WindowManager {
     }
 
     func show() {
-        center()
+        positionTopCenter()
         panel.makeKeyAndOrderFront(nil)
         isVisible = true
     }
@@ -47,18 +49,28 @@ final class WindowManager {
         isVisible ? hide() : show()
     }
 
-    private func center() {
+    private func positionTopCenter(height: CGFloat? = nil) {
         guard let screen = NSScreen.main else { return }
-        let h = panel.frame.height
-        let x = (screen.visibleFrame.width - QuickGPTPanel.width) / 2 + screen.visibleFrame.minX
-        let y = (screen.visibleFrame.height - h) / 2 + screen.visibleFrame.minY
+        let visibleFrame = screen.visibleFrame
+
+        let h = height ?? panel.frame.height
+        let x = (visibleFrame.width - QuickGPTPanel.width) / 2 + visibleFrame.minX
+
+        let unclampedY = visibleFrame.maxY - Self.topMargin - h
+        let y = max(visibleFrame.minY, unclampedY)
+
         panel.setFrame(NSRect(x: x, y: y, width: QuickGPTPanel.width, height: h), display: false)
     }
 
     private func updateHeight(_ height: CGFloat) {
         guard let screen = NSScreen.main else { return }
-        let x = (screen.visibleFrame.width - QuickGPTPanel.width) / 2 + screen.visibleFrame.minX
-        let y = (screen.visibleFrame.height - height) / 2 + screen.visibleFrame.minY
+        let visibleFrame = screen.visibleFrame
+
+        let x = (visibleFrame.width - QuickGPTPanel.width) / 2 + visibleFrame.minX
+
+        let unclampedY = visibleFrame.maxY - Self.topMargin - height
+        let y = max(visibleFrame.minY, unclampedY)
+
         NSAnimationContext.runAnimationGroup { ctx in
             ctx.duration = 0.18
             ctx.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)

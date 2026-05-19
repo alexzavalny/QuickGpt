@@ -47,11 +47,11 @@ private struct UserBubble: View {
             Spacer(minLength: 60)
             Text(content)
                 .font(.system(size: 13))
-                .foregroundStyle(Color(red: 0.78, green: 0.88, blue: 1.0))
+                .foregroundStyle(Color.white.opacity(0.92))
                 .padding(.horizontal, 14)
                 .padding(.vertical, 9)
                 .background(
-                    Color(red: 0.39, green: 0.63, blue: 1.0).opacity(0.18)
+                    Color(red: 0.39, green: 0.63, blue: 1.0).opacity(0.32)
                         .clipShape(UnevenRoundedRectangle(cornerRadii:
                             .init(topLeading: 14, bottomLeading: 14, bottomTrailing: 4, topTrailing: 14)
                         ))
@@ -60,7 +60,7 @@ private struct UserBubble: View {
                     UnevenRoundedRectangle(cornerRadii:
                         .init(topLeading: 14, bottomLeading: 14, bottomTrailing: 4, topTrailing: 14)
                     )
-                    .stroke(Color(red: 0.39, green: 0.63, blue: 1.0).opacity(0.25), lineWidth: 1)
+                    .stroke(Color(red: 0.39, green: 0.63, blue: 1.0).opacity(0.42), lineWidth: 1)
                 )
         }
     }
@@ -77,7 +77,7 @@ private struct AssistantBubble: View {
                 .padding(.horizontal, 14)
                 .padding(.vertical, 9)
                 .background(
-                    Color.white.opacity(0.06)
+                    Color.white.opacity(0.11)
                         .clipShape(UnevenRoundedRectangle(cornerRadii:
                             .init(topLeading: 14, bottomLeading: 4, bottomTrailing: 14, topTrailing: 14)
                         ))
@@ -86,7 +86,7 @@ private struct AssistantBubble: View {
                     UnevenRoundedRectangle(cornerRadii:
                         .init(topLeading: 14, bottomLeading: 4, bottomTrailing: 14, topTrailing: 14)
                     )
-                    .stroke(Color.white.opacity(0.09), lineWidth: 1)
+                    .stroke(Color.white.opacity(0.16), lineWidth: 1)
                 )
 
             Button {
@@ -97,13 +97,13 @@ private struct AssistantBubble: View {
             } label: {
                 Image(systemName: copied ? "checkmark" : "doc.on.doc")
                     .font(.system(size: 11))
-                    .foregroundStyle(copied ? Color.green.opacity(0.9) : Color.white.opacity(0.5))
+                    .foregroundStyle(copied ? Color.green.opacity(0.9) : Color.white.opacity(0.65))
                     .frame(width: 24, height: 24)
-                    .background(Color.white.opacity(isHovered ? 0.12 : 0.05))
+                    .background(Color.white.opacity(isHovered ? 0.18 : 0.1))
                     .clipShape(RoundedRectangle(cornerRadius: 6))
             }
             .buttonStyle(.plain)
-            .opacity(isHovered || copied ? 1 : 0.25)
+            .opacity(isHovered || copied ? 1 : 0.45)
             .animation(.easeInOut(duration: 0.15), value: isHovered)
 
             Spacer(minLength: 30)
