@@ -10,6 +10,9 @@
 		C4A8B22179125DDF0FE5D7DD /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F51F6C08B6D98769BB3FFBC5 /* Carbon.framework */; };
 		DCB98D3821AF394D0BB3CF27 /* QuickGPTApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92DE5A02C1BF4E32F5110FD6 /* QuickGPTApp.swift */; };
 		E95E25E826E27802EE6A60C6 /* ServiceManagement.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 90C41239A93718FBB0E991DA /* ServiceManagement.framework */; };
+		AA11BB22CC33DD44EE55FF66 /* ConversationStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE55FF67 /* ConversationStoreTests.swift */; };
+		BB11CC22DD33EE44FF550011 /* Message.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB11CC22DD33EE44FF550012 /* Message.swift */; };
+		BB11CC22DD33EE44FF550013 /* ConversationStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB11CC22DD33EE44FF550014 /* ConversationStore.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -28,6 +31,9 @@
 		90C41239A93718FBB0E991DA /* ServiceManagement.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ServiceManagement.framework; path = System/Library/Frameworks/ServiceManagement.framework; sourceTree = SDKROOT; };
 		92DE5A02C1BF4E32F5110FD6 /* QuickGPTApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickGPTApp.swift; sourceTree = "<group>"; };
 		9AE17A66047039E0CF2C446E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		AA11BB22CC33DD44EE55FF67 /* ConversationStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationStoreTests.swift; sourceTree = "<group>"; };
+		BB11CC22DD33EE44FF550012 /* Message.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Message.swift; sourceTree = "<group>"; };
+		BB11CC22DD33EE44FF550014 /* ConversationStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationStore.swift; sourceTree = "<group>"; };
 		F51F6C08B6D98769BB3FFBC5 /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = System/Library/Frameworks/Carbon.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
@@ -88,10 +94,20 @@
 			path = App;
 			sourceTree = "<group>";
 		};
+		BB11CC22DD33EE44FF550015 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				BB11CC22DD33EE44FF550012 /* Message.swift */,
+				BB11CC22DD33EE44FF550014 /* ConversationStore.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
 		E8B2A024394ED4F83F6043CB /* QuickGPT */ = {
 			isa = PBXGroup;
 			children = (
 				E129BC6151794F9E147FC054 /* App */,
+				BB11CC22DD33EE44FF550015 /* Models */,
 				326328D6EDBE672161908A58 /* Resources */,
 			);
 			path = QuickGPT;
@@ -100,6 +116,7 @@
 		F3C0BA86FA61D0775F45E938 /* QuickGPTTests */ = {
 			isa = PBXGroup;
 			children = (
+				AA11BB22CC33DD44EE55FF67 /* ConversationStoreTests.swift */,
 			);
 			path = QuickGPTTests;
 			sourceTree = "<group>";
@@ -183,6 +200,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				DCB98D3821AF394D0BB3CF27 /* QuickGPTApp.swift in Sources */,
+				BB11CC22DD33EE44FF550011 /* Message.swift in Sources */,
+				BB11CC22DD33EE44FF550013 /* ConversationStore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -190,6 +209,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AA11BB22CC33DD44EE55FF66 /* ConversationStoreTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -209,6 +229,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -306,6 +327,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
