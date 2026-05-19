@@ -12,7 +12,11 @@ struct OverlayView: View {
                 if store.mode == .chat {
                     ChatModeHeader(onClear: { store.clear() })
                     GlassDivider()
-                    // ChatHistoryView added in Task 12
+                    ChatHistoryView(
+                        messages: store.messages,
+                        streamingContent: store.streamingContent,
+                        isStreaming: store.isStreaming
+                    )
                     GlassDivider()
                     InputBar(store: store, settings: settings, onHide: onHide)
                 } else {
