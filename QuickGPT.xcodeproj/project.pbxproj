@@ -11,6 +11,7 @@
 		355C6DD8F8915BE4696558B3 /* SSEParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B95AD022D15643C44F5F0AE /* SSEParser.swift */; };
 		3669F7D09E5012EFE11D952F /* SSEParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2883D0AD3208DBA99723BD62 /* SSEParserTests.swift */; };
 		6DD882459DA8EC3A96A6E7E2 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BE4289CB0B80312E31C9EFC /* AppSettings.swift */; };
+		8B3141A32EC312E81FCA1CF8 /* OpenAIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6D1810DA57D2BBC80A39E88 /* OpenAIService.swift */; };
 		92AAD7B2C08198BD53C9D0A8 /* Message.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8CBEC6F41D61432848017F3 /* Message.swift */; };
 		933F6372525C120121268530 /* ConversationStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB17497765041EC6D46BFF65 /* ConversationStore.swift */; };
 		BAAF40E7C191849A3C613B0A /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5C0941921E97DA4B19B5B6D /* KeychainService.swift */; };
@@ -45,6 +46,7 @@
 		BB17497765041EC6D46BFF65 /* ConversationStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationStore.swift; sourceTree = "<group>"; };
 		E8CBEC6F41D61432848017F3 /* Message.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Message.swift; sourceTree = "<group>"; };
 		F51F6C08B6D98769BB3FFBC5 /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = System/Library/Frameworks/Carbon.framework; sourceTree = SDKROOT; };
+		F6D1810DA57D2BBC80A39E88 /* OpenAIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenAIService.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -100,6 +102,7 @@
 			isa = PBXGroup;
 			children = (
 				B5C0941921E97DA4B19B5B6D /* KeychainService.swift */,
+				F6D1810DA57D2BBC80A39E88 /* OpenAIService.swift */,
 				8B95AD022D15643C44F5F0AE /* SSEParser.swift */,
 			);
 			path = Services;
@@ -226,6 +229,7 @@
 				933F6372525C120121268530 /* ConversationStore.swift in Sources */,
 				BAAF40E7C191849A3C613B0A /* KeychainService.swift in Sources */,
 				92AAD7B2C08198BD53C9D0A8 /* Message.swift in Sources */,
+				8B3141A32EC312E81FCA1CF8 /* OpenAIService.swift in Sources */,
 				DCB98D3821AF394D0BB3CF27 /* QuickGPTApp.swift in Sources */,
 				355C6DD8F8915BE4696558B3 /* SSEParser.swift in Sources */,
 			);
