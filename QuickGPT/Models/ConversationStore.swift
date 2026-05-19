@@ -38,6 +38,7 @@ final class ConversationStore {
 
     func cancelStreaming() {
         guard isStreaming else { return }
+        activeStreamTask = nil
         let partial = streamingContent + " · stopped"
         messages.append(Message(role: .assistant, content: partial))
         streamingContent = ""

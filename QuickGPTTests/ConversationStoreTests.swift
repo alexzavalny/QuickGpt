@@ -66,6 +66,7 @@ final class ConversationStoreTests: XCTestCase {
         XCTAssertTrue(store.messages.isEmpty)
         XCTAssertEqual(store.mode, .oneShot)
         XCTAssertFalse(store.isStreaming)
+        XCTAssertTrue(store.streamingContent.isEmpty)
     }
 
     func test_apiMessages_noSystemPrompt() {
