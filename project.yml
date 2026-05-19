@@ -1,0 +1,35 @@
+name: QuickGPT
+options:
+  bundleIdPrefix: com.quickgpt
+  deploymentTarget:
+    macOS: "26.0"
+settings:
+  base:
+    SWIFT_VERSION: 6.0
+    MACOSX_DEPLOYMENT_TARGET: 26.0
+targets:
+  QuickGPT:
+    type: application
+    platform: macOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: QuickGPT
+    settings:
+      base:
+        INFOPLIST_FILE: QuickGPT/Resources/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.quickgpt.app
+        CODE_SIGN_STYLE: Automatic
+    dependencies:
+      - sdk: Carbon.framework
+      - sdk: ServiceManagement.framework
+  QuickGPTTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: QuickGPTTests
+    dependencies:
+      - target: QuickGPT
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.quickgpt.app.tests

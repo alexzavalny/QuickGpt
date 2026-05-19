@@ -1,0 +1,427 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		C4A8B22179125DDF0FE5D7DD /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F51F6C08B6D98769BB3FFBC5 /* Carbon.framework */; };
+		DCB98D3821AF394D0BB3CF27 /* QuickGPTApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92DE5A02C1BF4E32F5110FD6 /* QuickGPTApp.swift */; };
+		E95E25E826E27802EE6A60C6 /* ServiceManagement.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 90C41239A93718FBB0E991DA /* ServiceManagement.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A18A10C9AC8D7556049DEA40 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 85493D0C1047FE0D46C07467 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B09FAA1BBDB9857434B6CEF0;
+			remoteInfo = QuickGPT;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		1AF8503C2E4B46135EC4AA40 /* QuickGPTTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = QuickGPTTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		21A3CADDEE8E3DB43FC1E4F4 /* QuickGPT.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = QuickGPT.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		90C41239A93718FBB0E991DA /* ServiceManagement.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ServiceManagement.framework; path = System/Library/Frameworks/ServiceManagement.framework; sourceTree = SDKROOT; };
+		92DE5A02C1BF4E32F5110FD6 /* QuickGPTApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickGPTApp.swift; sourceTree = "<group>"; };
+		9AE17A66047039E0CF2C446E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		F51F6C08B6D98769BB3FFBC5 /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = System/Library/Frameworks/Carbon.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D63EB7ADD35FA88CCA5B1023 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C4A8B22179125DDF0FE5D7DD /* Carbon.framework in Frameworks */,
+				E95E25E826E27802EE6A60C6 /* ServiceManagement.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		3028AA45CA3B1ADECAC42AFF /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				21A3CADDEE8E3DB43FC1E4F4 /* QuickGPT.app */,
+				1AF8503C2E4B46135EC4AA40 /* QuickGPTTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		326328D6EDBE672161908A58 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				9AE17A66047039E0CF2C446E /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		7615036BF1B9137D81DBE7FC = {
+			isa = PBXGroup;
+			children = (
+				E8B2A024394ED4F83F6043CB /* QuickGPT */,
+				F3C0BA86FA61D0775F45E938 /* QuickGPTTests */,
+				9BE0224BC911DE893E07BECC /* Frameworks */,
+				3028AA45CA3B1ADECAC42AFF /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		9BE0224BC911DE893E07BECC /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				F51F6C08B6D98769BB3FFBC5 /* Carbon.framework */,
+				90C41239A93718FBB0E991DA /* ServiceManagement.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		E129BC6151794F9E147FC054 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				92DE5A02C1BF4E32F5110FD6 /* QuickGPTApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		E8B2A024394ED4F83F6043CB /* QuickGPT */ = {
+			isa = PBXGroup;
+			children = (
+				E129BC6151794F9E147FC054 /* App */,
+				326328D6EDBE672161908A58 /* Resources */,
+			);
+			path = QuickGPT;
+			sourceTree = "<group>";
+		};
+		F3C0BA86FA61D0775F45E938 /* QuickGPTTests */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = QuickGPTTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		606AB574BB7E7A9C0BCC5EDD /* QuickGPTTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6FF2B7C8B8A7330372028D2D /* Build configuration list for PBXNativeTarget "QuickGPTTests" */;
+			buildPhases = (
+				510BA4AD5B6BDAA4011F414D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CB722C24BDC9359119C6E6F0 /* PBXTargetDependency */,
+			);
+			name = QuickGPTTests;
+			packageProductDependencies = (
+			);
+			productName = QuickGPTTests;
+			productReference = 1AF8503C2E4B46135EC4AA40 /* QuickGPTTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		B09FAA1BBDB9857434B6CEF0 /* QuickGPT */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B52D23199E70DBB0C68E0C99 /* Build configuration list for PBXNativeTarget "QuickGPT" */;
+			buildPhases = (
+				337698F68F01590B51DED97B /* Sources */,
+				D63EB7ADD35FA88CCA5B1023 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = QuickGPT;
+			packageProductDependencies = (
+			);
+			productName = QuickGPT;
+			productReference = 21A3CADDEE8E3DB43FC1E4F4 /* QuickGPT.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		85493D0C1047FE0D46C07467 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					B09FAA1BBDB9857434B6CEF0 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = C8956AAF2F612A1EBC4032C3 /* Build configuration list for PBXProject "QuickGPT" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 7615036BF1B9137D81DBE7FC;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 3028AA45CA3B1ADECAC42AFF /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B09FAA1BBDB9857434B6CEF0 /* QuickGPT */,
+				606AB574BB7E7A9C0BCC5EDD /* QuickGPTTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		337698F68F01590B51DED97B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DCB98D3821AF394D0BB3CF27 /* QuickGPTApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		510BA4AD5B6BDAA4011F414D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		CB722C24BDC9359119C6E6F0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B09FAA1BBDB9857434B6CEF0 /* QuickGPT */;
+			targetProxy = A18A10C9AC8D7556049DEA40 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		312194A403CDAAE6A1DAC930 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.quickgpt.app.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/QuickGPT.app/Contents/MacOS/QuickGPT";
+			};
+			name = Release;
+		};
+		8605F632FCB404E03C977EBF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		91F77002359E58E7BDB8B463 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = QuickGPT/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.quickgpt.app;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		A21C63B7C014FAA5537492F9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.quickgpt.app.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/QuickGPT.app/Contents/MacOS/QuickGPT";
+			};
+			name = Debug;
+		};
+		B8403E52331C923009F64B33 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = QuickGPT/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.quickgpt.app;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		FD8BD2D2CC4AF222A5FE4163 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		6FF2B7C8B8A7330372028D2D /* Build configuration list for PBXNativeTarget "QuickGPTTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A21C63B7C014FAA5537492F9 /* Debug */,
+				312194A403CDAAE6A1DAC930 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B52D23199E70DBB0C68E0C99 /* Build configuration list for PBXNativeTarget "QuickGPT" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B8403E52331C923009F64B33 /* Debug */,
+				91F77002359E58E7BDB8B463 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C8956AAF2F612A1EBC4032C3 /* Build configuration list for PBXProject "QuickGPT" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8605F632FCB404E03C977EBF /* Debug */,
+				FD8BD2D2CC4AF222A5FE4163 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 85493D0C1047FE0D46C07467 /* Project object */;
+}
