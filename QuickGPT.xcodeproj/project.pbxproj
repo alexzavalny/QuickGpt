@@ -11,8 +11,10 @@
 		DCB98D3821AF394D0BB3CF27 /* QuickGPTApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92DE5A02C1BF4E32F5110FD6 /* QuickGPTApp.swift */; };
 		E95E25E826E27802EE6A60C6 /* ServiceManagement.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 90C41239A93718FBB0E991DA /* ServiceManagement.framework */; };
 		AA11BB22CC33DD44EE55FF66 /* ConversationStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE55FF67 /* ConversationStoreTests.swift */; };
+		CC22DD33EE44FF5566778899 /* SSEParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC22DD33EE44FF5566778800 /* SSEParserTests.swift */; };
 		BB11CC22DD33EE44FF550011 /* Message.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB11CC22DD33EE44FF550012 /* Message.swift */; };
 		BB11CC22DD33EE44FF550013 /* ConversationStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB11CC22DD33EE44FF550014 /* ConversationStore.swift */; };
+		DD33EE44FF55667788990011 /* SSEParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD33EE44FF55667788990022 /* SSEParser.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -32,8 +34,10 @@
 		92DE5A02C1BF4E32F5110FD6 /* QuickGPTApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickGPTApp.swift; sourceTree = "<group>"; };
 		9AE17A66047039E0CF2C446E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		AA11BB22CC33DD44EE55FF67 /* ConversationStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationStoreTests.swift; sourceTree = "<group>"; };
+		CC22DD33EE44FF5566778800 /* SSEParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSEParserTests.swift; sourceTree = "<group>"; };
 		BB11CC22DD33EE44FF550012 /* Message.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Message.swift; sourceTree = "<group>"; };
 		BB11CC22DD33EE44FF550014 /* ConversationStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationStore.swift; sourceTree = "<group>"; };
+		DD33EE44FF55667788990022 /* SSEParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSEParser.swift; sourceTree = "<group>"; };
 		F51F6C08B6D98769BB3FFBC5 /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = System/Library/Frameworks/Carbon.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
@@ -103,11 +107,20 @@
 			path = Models;
 			sourceTree = "<group>";
 		};
+		EE44FF5566778899AA001122 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				DD33EE44FF55667788990022 /* SSEParser.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
 		E8B2A024394ED4F83F6043CB /* QuickGPT */ = {
 			isa = PBXGroup;
 			children = (
 				E129BC6151794F9E147FC054 /* App */,
 				BB11CC22DD33EE44FF550015 /* Models */,
+				EE44FF5566778899AA001122 /* Services */,
 				326328D6EDBE672161908A58 /* Resources */,
 			);
 			path = QuickGPT;
@@ -117,6 +130,7 @@
 			isa = PBXGroup;
 			children = (
 				AA11BB22CC33DD44EE55FF67 /* ConversationStoreTests.swift */,
+				CC22DD33EE44FF5566778800 /* SSEParserTests.swift */,
 			);
 			path = QuickGPTTests;
 			sourceTree = "<group>";
@@ -202,6 +216,7 @@
 				DCB98D3821AF394D0BB3CF27 /* QuickGPTApp.swift in Sources */,
 				BB11CC22DD33EE44FF550011 /* Message.swift in Sources */,
 				BB11CC22DD33EE44FF550013 /* ConversationStore.swift in Sources */,
+				DD33EE44FF55667788990011 /* SSEParser.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -210,6 +225,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				AA11BB22CC33DD44EE55FF66 /* ConversationStoreTests.swift in Sources */,
+				CC22DD33EE44FF5566778899 /* SSEParserTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
