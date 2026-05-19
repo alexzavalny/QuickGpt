@@ -89,11 +89,49 @@ struct SettingsView: View {
             Section("General") {
                 Toggle("Launch at login", isOn: $settings.launchAtLogin)
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("System prompt").font(.caption).foregroundStyle(.secondary)
+                    Text("Default system prompt").font(.caption).foregroundStyle(.secondary)
                     TextEditor(text: $settings.systemPrompt)
                         .font(.system(size: 12))
                         .frame(height: 72)
                         .overlay(RoundedRectangle(cornerRadius: 4).stroke(Color.secondary.opacity(0.2)))
+                }
+
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack {
+                        Text("Prompt library").font(.caption).foregroundStyle(.secondary)
+                        Spacer()
+                        Button("Add") { addPrompt() }
+                            .buttonStyle(.plain)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+
+                    if settings.promptLibrary.isEmpty {
+                        Text("Type “/” in the input to pick a prompt.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    } else {
+                        ForEach($settings.promptLibrary) { $prompt in
+                            VStack(alignment: .leading, spacing: 6) {
+                                HStack(spacing: 10) {
+                                    TextField("Name", text: $prompt.name)
+                                        .textFieldStyle(.roundedBorder)
+                                    Button(role: .destructive) {
+                                        removePrompt(id: prompt.id)
+                                    } label: {
+                                        Image(systemName: "trash")
+                                    }
+                                    .buttonStyle(.plain)
+                                    .help("Delete")
+                                }
+                                TextEditor(text: $prompt.prompt)
+                                    .font(.system(size: 12))
+                                    .frame(height: 64)
+                                    .overlay(RoundedRectangle(cornerRadius: 4).stroke(Color.secondary.opacity(0.2)))
+                            }
+                            .padding(.vertical, 6)
+                        }
+                    }
                 }
             }
         }
@@ -130,5 +168,13 @@ struct SettingsView: View {
         } catch {
             saveStatus = .error("Failed to save")
         }
+    }
+
+    private func addPrompt() {
+        settings.promptLibrary.append(PromptTemplate(name: "New prompt", prompt: ""))
+    }
+
+    private func removePrompt(id: UUID) {
+        settings.promptLibrary.removeAll(where: { $0.id == id })
     }
 }

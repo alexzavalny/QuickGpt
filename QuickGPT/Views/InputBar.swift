@@ -1,12 +1,21 @@
 // QuickGPT/Views/InputBar.swift
 import SwiftUI
 
+private struct PromptPickerItem: Identifiable, Hashable {
+    var id: UUID?
+    var name: String
+    var prompt: String
+}
+
 struct InputBar: View {
     var store: ConversationStore
     var settings: AppSettings
     var onHide: () -> Void
 
     @State private var text = ""
+    @State private var activePromptID: UUID?
+    @State private var promptPickerSelection = 0
+    @State private var backspaceMonitor: Any?
     @FocusState private var isFocused: Bool
     private let openAI = OpenAIService()
 
@@ -26,22 +35,69 @@ struct InputBar: View {
             }
             .frame(width: 22, height: 22)
 
-            ZStack(alignment: .leading) {
-                if text.isEmpty {
-                    Text("Ask anything…")
-                        .font(.system(size: 15))
-                        .foregroundStyle(Color.white.opacity(0.55))
-                        .allowsHitTesting(false)
+            VStack(alignment: .leading, spacing: 6) {
+                if let activePrompt {
+                    PromptTag(name: activePrompt.name) {
+                        activePromptID = nil
+                    }
                 }
 
-                TextField("", text: $text)
-                    .textFieldStyle(.plain)
-                    .font(.system(size: 15))
-                    .foregroundStyle(store.isStreaming ? Color.white.opacity(0.55) : Color.white.opacity(0.95))
-                    .tint(Color(red: 0.47, green: 0.71, blue: 1.0))
-                    .focused($isFocused)
-                    .disabled(store.isStreaming)
-                    .onSubmit { handleSubmit() }
+                ZStack(alignment: .topLeading) {
+                    ZStack(alignment: .leading) {
+                        if text.isEmpty {
+                            Text("Ask anything…")
+                                .font(.system(size: 15))
+                                .foregroundStyle(Color.white.opacity(0.55))
+                                .allowsHitTesting(false)
+                        }
+
+                        TextField("", text: $text)
+                            .textFieldStyle(.plain)
+                            .font(.system(size: 15))
+                            .foregroundStyle(store.isStreaming ? Color.white.opacity(0.55) : Color.white.opacity(0.95))
+                            .tint(Color(red: 0.47, green: 0.71, blue: 1.0))
+                            .focused($isFocused)
+                            .disabled(store.isStreaming)
+                            .onSubmit { handleSubmit() }
+                            .onKeyPress(.return) {
+                                guard isPromptPickerActive else { return .ignored }
+                                selectPromptFromPicker()
+                                return .handled
+                            }
+                            .onKeyPress(.downArrow) {
+                                guard isPromptPickerActive else { return .ignored }
+                                movePromptPickerSelection(delta: 1)
+                                return .handled
+                            }
+                            .onKeyPress(.upArrow) {
+                                guard isPromptPickerActive else { return .ignored }
+                                movePromptPickerSelection(delta: -1)
+                                return .handled
+                            }
+                            .onKeyPress(.escape) {
+                                guard isPromptPickerActive else { return .ignored }
+                                text = ""
+                                return .handled
+                            }
+                            .onChange(of: text) { _, _ in
+                                if isPromptPickerActive {
+                                    promptPickerSelection = 0
+                                }
+                            }
+                    }
+
+                    if isPromptPickerActive {
+                        PromptPicker(
+                            items: promptPickerItems,
+                            selection: promptPickerSelection,
+                            onSelect: { item in
+                                activePromptID = item.id
+                                text = ""
+                            }
+                        )
+                        .padding(.top, 26)
+                    }
+                }
             }
 
             if store.isStreaming {
@@ -52,13 +108,93 @@ struct InputBar: View {
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 16)
-        .onAppear { isFocused = true }
+        .onAppear {
+            isFocused = true
+            installBackspaceMonitor()
+        }
+        .onDisappear { removeBackspaceMonitor() }
         .onChange(of: store.isStreaming) { _, isStreaming in
             if !isStreaming { isFocused = true }
         }
     }
 
+    private func installBackspaceMonitor() {
+        guard backspaceMonitor == nil else { return }
+        backspaceMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
+            guard event.keyCode == 51,
+                  isFocused,
+                  text.isEmpty,
+                  activePromptID != nil
+            else { return event }
+            activePromptID = nil
+            return nil
+        }
+    }
+
+    private func removeBackspaceMonitor() {
+        if let m = backspaceMonitor {
+            NSEvent.removeMonitor(m)
+            backspaceMonitor = nil
+        }
+    }
+
+    private var activePrompt: PromptTemplate? {
+        guard let activePromptID else { return nil }
+        return settings.promptLibrary.first(where: { $0.id == activePromptID })
+    }
+
+    private var isPromptPickerActive: Bool {
+        !store.isStreaming && text.hasPrefix("/")
+    }
+
+    private var promptPickerQuery: String {
+        guard isPromptPickerActive else { return "" }
+        return String(text.dropFirst()).trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    private var promptPickerItems: [PromptPickerItem] {
+        let query = promptPickerQuery.lowercased()
+
+        var items: [PromptPickerItem] = []
+        let includeDefault = query.isEmpty || "default".contains(query)
+        if includeDefault {
+            items.append(PromptPickerItem(id: nil, name: "Default", prompt: settings.systemPrompt))
+        }
+
+        for prompt in settings.promptLibrary {
+            let name = prompt.name.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !name.isEmpty else { continue }
+            if query.isEmpty || name.lowercased().contains(query) {
+                items.append(PromptPickerItem(id: prompt.id, name: name, prompt: prompt.prompt))
+            }
+        }
+
+        return items
+    }
+
+    private func movePromptPickerSelection(delta: Int) {
+        guard !promptPickerItems.isEmpty else {
+            promptPickerSelection = 0
+            return
+        }
+        let count = promptPickerItems.count
+        promptPickerSelection = (promptPickerSelection + delta + count) % count
+    }
+
+    private func selectPromptFromPicker() {
+        guard !promptPickerItems.isEmpty else { return }
+        let clampedIndex = min(max(promptPickerSelection, 0), promptPickerItems.count - 1)
+        let selected = promptPickerItems[clampedIndex]
+        activePromptID = selected.id
+        text = ""
+    }
+
     private func handleSubmit() {
+        if isPromptPickerActive {
+            selectPromptFromPicker()
+            return
+        }
+
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else {
             // Empty enter after a completed response → promote to chat
@@ -83,7 +219,7 @@ struct InputBar: View {
             return
         }
         text = ""
-        store.systemPrompt = settings.systemPrompt
+        store.systemPrompt = combinedSystemPrompt()
         store.addUserMessage(content)
         store.startStreaming()
         let messages = store.apiMessages
@@ -98,6 +234,14 @@ struct InputBar: View {
             },
             onDone: { [weak store] in store?.finishStreaming() }
         )
+    }
+
+    private func combinedSystemPrompt() -> String {
+        let base = settings.systemPrompt.trimmingCharacters(in: .whitespacesAndNewlines)
+        let extra = activePrompt?.prompt.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        if base.isEmpty { return extra }
+        if extra.isEmpty { return base }
+        return base + "\n\n" + extra
     }
 }
 
@@ -121,6 +265,73 @@ private struct HintBar: View {
             Text(key).font(.system(size: 11, weight: .medium)).foregroundStyle(Color.white.opacity(0.65))
             Text(label).font(.system(size: 11)).foregroundStyle(Color.white.opacity(0.55))
         }
+    }
+}
+
+private struct PromptTag: View {
+    var name: String
+    var onRemove: () -> Void
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Text(name)
+                .font(.system(size: 11, weight: .medium))
+                .foregroundStyle(Color.white.opacity(0.78))
+            Button {
+                onRemove()
+            } label: {
+                Image(systemName: "xmark.circle.fill")
+                    .font(.system(size: 11))
+                    .foregroundStyle(Color.white.opacity(0.38))
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 4)
+        .background(
+            Capsule()
+                .fill(Color.white.opacity(0.06))
+                .overlay(Capsule().stroke(Color.white.opacity(0.12), lineWidth: 1))
+        )
+    }
+}
+
+private struct PromptPicker: View {
+    var items: [PromptPickerItem]
+    var selection: Int
+    var onSelect: (PromptPickerItem) -> Void
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ForEach(Array(items.enumerated()), id: \.element) { idx, item in
+                Button {
+                    onSelect(item)
+                } label: {
+                    HStack(spacing: 10) {
+                        Text(item.name)
+                            .font(.system(size: 12, weight: .medium))
+                            .foregroundStyle(Color.white.opacity(0.9))
+                        Spacer(minLength: 8)
+                        if item.id == nil {
+                            Text("default")
+                                .font(.system(size: 11))
+                                .foregroundStyle(Color.white.opacity(0.5))
+                        }
+                    }
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 7)
+                    .contentShape(Rectangle())
+                    .background(idx == selection ? Color.white.opacity(0.10) : Color.clear)
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .background(
+            RoundedRectangle(cornerRadius: 10)
+                .fill(Color.black.opacity(0.82))
+                .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.white.opacity(0.12), lineWidth: 1))
+        )
+        .padding(.trailing, 10)
     }
 }
 

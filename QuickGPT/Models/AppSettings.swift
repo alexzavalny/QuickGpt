@@ -39,6 +39,10 @@ final class AppSettings {
         didSet { UserDefaults.standard.set(systemPrompt, forKey: "systemPrompt") }
     }
 
+    var promptLibrary: [PromptTemplate] = AppSettings.loadPromptLibrary() {
+        didSet { AppSettings.savePromptLibrary(promptLibrary) }
+    }
+
     @ObservationIgnored var apiKey: String = ""
     var hasAPIKey: Bool { !apiKey.trimmingCharacters(in: .whitespaces).isEmpty }
 
@@ -55,5 +59,24 @@ final class AppSettings {
     func clearAPIKey() throws {
         try KeychainService.deleteAPIKey()
         apiKey = ""
+    }
+}
+
+private extension AppSettings {
+    static let promptLibraryDefaultsKey = "promptLibrary"
+
+    static func loadPromptLibrary() -> [PromptTemplate] {
+        guard
+            let data = UserDefaults.standard.data(forKey: promptLibraryDefaultsKey),
+            let decoded = try? JSONDecoder().decode([PromptTemplate].self, from: data)
+        else {
+            return []
+        }
+        return decoded
+    }
+
+    static func savePromptLibrary(_ prompts: [PromptTemplate]) {
+        guard let data = try? JSONEncoder().encode(prompts) else { return }
+        UserDefaults.standard.set(data, forKey: promptLibraryDefaultsKey)
     }
 }

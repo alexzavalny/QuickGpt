@@ -3,22 +3,27 @@ import AppKit
 import SwiftUI
 
 @MainActor
-final class WindowManager {
+final class WindowManager: NSObject, NSWindowDelegate {
     private static let topMargin: CGFloat = 48
 
     private(set) var panel: QuickGPTPanel
     private(set) var isVisible: Bool = false
+    var onRequestHide: (() -> Void)?
     nonisolated(unsafe) private var heightObserver: NSObjectProtocol?
 
-    init() {
+    override init() {
         panel = QuickGPTPanel()
+        super.init()
+        panel.delegate = self
         heightObserver = NotificationCenter.default.addObserver(
             forName: .overlayHeightChanged,
             object: nil,
             queue: .main
         ) { [weak self] note in
             guard let height = note.object as? CGFloat, height > 0 else { return }
-            self?.updateHeight(max(64, height))
+            Task { @MainActor [weak self] in
+                self?.updateHeight(max(64, height))
+            }
         }
     }
 
@@ -41,12 +46,17 @@ final class WindowManager {
     }
 
     func hide() {
-        panel.orderOut(nil)
         isVisible = false
+        panel.orderOut(nil)
     }
 
     func toggle() {
         isVisible ? hide() : show()
+    }
+
+    func windowDidResignKey(_ notification: Notification) {
+        guard isVisible else { return }
+        onRequestHide?()
     }
 
     private func positionTopCenter(height: CGFloat? = nil) {

@@ -12,6 +12,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         settings.loadAPIKey()
 
         windowManager = WindowManager()
+        windowManager.onRequestHide = { [weak self] in
+            self?.hideWindow()
+        }
         windowManager.setContent(
             OverlayView(store: store, settings: settings, onHide: { [weak self] in
                 self?.hideWindow()

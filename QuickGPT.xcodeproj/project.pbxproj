@@ -14,6 +14,7 @@
 		3E3D23B3719896E566E6DF41 /* QuickGPTPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C1F1ACE4516CC1D6CF39536 /* QuickGPTPanel.swift */; };
 		4128BD9186E9430194D6D6DF /* CodeBlockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E8D6F5D1445F3CB5D6B6F8 /* CodeBlockView.swift */; };
 		52218A0BC2E4A5973F965470 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9831E0E5BBFFA3F01465A910 /* AppDelegate.swift */; };
+		5B385872F740961A238057A0 /* PromptTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60FB6B213550687B328A5988 /* PromptTemplate.swift */; };
 		6DD882459DA8EC3A96A6E7E2 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BE4289CB0B80312E31C9EFC /* AppSettings.swift */; };
 		726E8C76DA24D1A05A7798B1 /* ChatHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4880E9B0668B706C4071CA28 /* ChatHistoryView.swift */; };
 		867637C55BD5E9580699AAA6 /* Notifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D399FB75D7CC622DAE855D0 /* Notifications.swift */; };
@@ -53,6 +54,7 @@
 		442992FDDF63CF3DC3100955 /* HotkeyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyManager.swift; sourceTree = "<group>"; };
 		4880E9B0668B706C4071CA28 /* ChatHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatHistoryView.swift; sourceTree = "<group>"; };
 		54F6A1B3CE32BFBFA5C0B809 /* InputBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputBar.swift; sourceTree = "<group>"; };
+		60FB6B213550687B328A5988 /* PromptTemplate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptTemplate.swift; sourceTree = "<group>"; };
 		6E97450D39B142E1906033F5 /* OverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayView.swift; sourceTree = "<group>"; };
 		7BE4289CB0B80312E31C9EFC /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
 		8B95AD022D15643C44F5F0AE /* SSEParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSEParser.swift; sourceTree = "<group>"; };
@@ -166,6 +168,7 @@
 				7BE4289CB0B80312E31C9EFC /* AppSettings.swift */,
 				BB17497765041EC6D46BFF65 /* ConversationStore.swift */,
 				E8CBEC6F41D61432848017F3 /* Message.swift */,
+				60FB6B213550687B328A5988 /* PromptTemplate.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -294,6 +297,7 @@
 				867637C55BD5E9580699AAA6 /* Notifications.swift in Sources */,
 				8B3141A32EC312E81FCA1CF8 /* OpenAIService.swift in Sources */,
 				902B183D5404AA74B7FF565A /* OverlayView.swift in Sources */,
+				5B385872F740961A238057A0 /* PromptTemplate.swift in Sources */,
 				DCB98D3821AF394D0BB3CF27 /* QuickGPTApp.swift in Sources */,
 				3E3D23B3719896E566E6DF41 /* QuickGPTPanel.swift in Sources */,
 				B1BB68145ECF50A8DAF70E85 /* ResponseView.swift in Sources */,
