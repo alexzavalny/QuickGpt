@@ -23,6 +23,9 @@
 		CDC2C9903F2F2DE61AF17D48 /* KeychainServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B125ABAA6DF12657BC7B9334 /* KeychainServiceTests.swift */; };
 		DCB98D3821AF394D0BB3CF27 /* QuickGPTApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92DE5A02C1BF4E32F5110FD6 /* QuickGPTApp.swift */; };
 		E95E25E826E27802EE6A60C6 /* ServiceManagement.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 90C41239A93718FBB0E991DA /* ServiceManagement.framework */; };
+		636A100ED06A47228956198F /* OverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46C1C86BC29B4DAA8685FFDA /* OverlayView.swift */; };
+		00D72956146B4E83B7F8CC1F /* InputBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7DE2AE9B73943419F3CCA36 /* InputBar.swift */; };
+		7939198294D94290AF4EA76B /* ResponseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6185F8A5A87A48CBB17AB2DA /* ResponseView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -55,6 +58,9 @@
 		F32F7D48DF95BFA959CBF80A /* WindowManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowManager.swift; sourceTree = "<group>"; };
 		F51F6C08B6D98769BB3FFBC5 /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = System/Library/Frameworks/Carbon.framework; sourceTree = SDKROOT; };
 		F6D1810DA57D2BBC80A39E88 /* OpenAIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenAIService.swift; sourceTree = "<group>"; };
+		46C1C86BC29B4DAA8685FFDA /* OverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayView.swift; sourceTree = "<group>"; };
+		A7DE2AE9B73943419F3CCA36 /* InputBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputBar.swift; sourceTree = "<group>"; };
+		6185F8A5A87A48CBB17AB2DA /* ResponseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResponseView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -160,9 +166,20 @@
 				D815E985739974B998AD3DA8 /* Models */,
 				326328D6EDBE672161908A58 /* Resources */,
 				A44858DCE359C237968E459E /* Services */,
+				C9A01B2E7F334D5AA4B9E123 /* Views */,
 				3722F298142868889DCE11B2 /* Window */,
 			);
 			path = QuickGPT;
+			sourceTree = "<group>";
+		};
+		C9A01B2E7F334D5AA4B9E123 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				46C1C86BC29B4DAA8685FFDA /* OverlayView.swift */,
+				A7DE2AE9B73943419F3CCA36 /* InputBar.swift */,
+				6185F8A5A87A48CBB17AB2DA /* ResponseView.swift */,
+			);
+			path = Views;
 			sourceTree = "<group>";
 		};
 		F3C0BA86FA61D0775F45E938 /* QuickGPTTests */ = {
@@ -264,6 +281,9 @@
 				3E3D23B3719896E566E6DF41 /* QuickGPTPanel.swift in Sources */,
 				355C6DD8F8915BE4696558B3 /* SSEParser.swift in Sources */,
 				3715F1278B2746C2A229E076 /* WindowManager.swift in Sources */,
+				636A100ED06A47228956198F /* OverlayView.swift in Sources */,
+				00D72956146B4E83B7F8CC1F /* InputBar.swift in Sources */,
+				7939198294D94290AF4EA76B /* ResponseView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
