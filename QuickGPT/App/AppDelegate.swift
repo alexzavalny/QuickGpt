@@ -3,14 +3,12 @@ import AppKit
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    let store = ConversationStore()
+    let settings = AppSettings()
     var windowManager: WindowManager!
     var hotkeyManager: HotkeyManager!
-    var store: ConversationStore!
-    var settings: AppSettings!
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        store = ConversationStore()
-        settings = AppSettings()
         settings.loadAPIKey()
 
         windowManager = WindowManager()

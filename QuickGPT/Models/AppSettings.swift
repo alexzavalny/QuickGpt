@@ -39,7 +39,7 @@ final class AppSettings {
         didSet { UserDefaults.standard.set(systemPrompt, forKey: "systemPrompt") }
     }
 
-    var apiKey: String = ""
+    @ObservationIgnored var apiKey: String = ""
     var hasAPIKey: Bool { !apiKey.trimmingCharacters(in: .whitespaces).isEmpty }
 
     func loadAPIKey() {

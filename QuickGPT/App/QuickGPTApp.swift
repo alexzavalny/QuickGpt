@@ -19,9 +19,7 @@ struct QuickGPTApp: App {
         }
 
         Settings {
-            if let s = delegate.settings {
-                SettingsView(settings: s)
-            }
+            SettingsView(settings: delegate.settings)
         }
     }
 }

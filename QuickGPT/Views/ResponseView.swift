@@ -75,15 +75,16 @@ struct MarkdownView: View {
         return result
     }
 
+    private static let boldPat = /\*\*(.+?)\*\*/
+    private static let codePat = /`([^`]+)`/
+
     private func attributed(_ raw: String) -> AttributedString {
         var result = AttributedString()
         var remaining = raw
-        let boldPat = /\*\*(.+?)\*\*/
-        let codePat = /`([^`]+)`/
 
         while !remaining.isEmpty {
-            let bm = remaining.firstMatch(of: boldPat)
-            let cm = remaining.firstMatch(of: codePat)
+            let bm = remaining.firstMatch(of: Self.boldPat)
+            let cm = remaining.firstMatch(of: Self.codePat)
 
             struct Match { let range: Range<String.Index>; let attr: AttributedString }
             let next: Match? = {

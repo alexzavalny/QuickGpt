@@ -62,8 +62,14 @@ final class OpenAIService: Sendable {
                 await onDone()
             } catch is CancellationError {
                 // Caller handles via store.cancelAndStop()
-            } catch let urlError as URLError where urlError.code == .notConnectedToInternet {
-                await onError(OpenAIError.networkError.localizedDescription)
+            } catch let urlError as URLError {
+                switch urlError.code {
+                case .notConnectedToInternet, .networkConnectionLost, .timedOut,
+                     .dnsLookupFailed, .cannotFindHost, .cannotConnectToHost:
+                    await onError(OpenAIError.networkError.localizedDescription)
+                default:
+                    await onError(OpenAIError.invalidResponse(0).localizedDescription)
+                }
                 await onDone()
             } catch {
                 await onError(OpenAIError.invalidResponse(0).localizedDescription)
