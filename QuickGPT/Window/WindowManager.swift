@@ -6,16 +6,23 @@ import SwiftUI
 final class WindowManager {
     private(set) var panel: QuickGPTPanel
     private(set) var isVisible: Bool = false
+    nonisolated(unsafe) private var heightObserver: NSObjectProtocol?
 
     init() {
         panel = QuickGPTPanel()
-        NotificationCenter.default.addObserver(
+        heightObserver = NotificationCenter.default.addObserver(
             forName: .overlayHeightChanged,
             object: nil,
             queue: .main
         ) { [weak self] note in
             guard let height = note.object as? CGFloat, height > 0 else { return }
             self?.updateHeight(max(64, height))
+        }
+    }
+
+    deinit {
+        if let observer = heightObserver {
+            NotificationCenter.default.removeObserver(observer)
         }
     }
 
