@@ -21,7 +21,8 @@ final class HotkeyManager {
 
         let selfPtr = Unmanaged.passUnretained(self).toOpaque()
 
-        InstallEventHandler(
+        var installStatus: OSStatus = noErr
+        installStatus = InstallEventHandler(
             GetApplicationEventTarget(),
             { (_, _, userData) -> OSStatus in
                 guard let userData else { return OSStatus(eventNotHandledErr) }
@@ -34,6 +35,7 @@ final class HotkeyManager {
             selfPtr,
             &eventHandlerRef
         )
+        guard installStatus == noErr else { return }
 
         RegisterEventHotKey(keyCode, modifiers, hotKeyID, GetApplicationEventTarget(), 0, &hotKeyRef)
     }

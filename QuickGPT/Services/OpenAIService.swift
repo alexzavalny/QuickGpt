@@ -43,11 +43,13 @@ final class OpenAIService: Sendable {
                 let (asyncBytes, response) = try await URLSession.shared.bytes(for: request)
 
                 guard let http = response as? HTTPURLResponse else {
-                    await onError(OpenAIError.invalidResponse(0).errorDescription!)
+                    await onError(OpenAIError.invalidResponse(0).localizedDescription)
+                    await onDone()
                     return
                 }
                 guard http.statusCode == 200 else {
-                    await onError(OpenAIError.invalidResponse(http.statusCode).errorDescription!)
+                    await onError(OpenAIError.invalidResponse(http.statusCode).localizedDescription)
+                    await onDone()
                     return
                 }
 
@@ -61,9 +63,11 @@ final class OpenAIService: Sendable {
             } catch is CancellationError {
                 // Caller handles via store.cancelAndStop()
             } catch let urlError as URLError where urlError.code == .notConnectedToInternet {
-                await onError(OpenAIError.networkError.errorDescription!)
+                await onError(OpenAIError.networkError.localizedDescription)
+                await onDone()
             } catch {
-                await onError(OpenAIError.invalidResponse(0).errorDescription!)
+                await onError(OpenAIError.invalidResponse(0).localizedDescription)
+                await onDone()
             }
         }
     }
