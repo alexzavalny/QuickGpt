@@ -44,6 +44,9 @@ struct InputBar: View {
         .padding(.horizontal, 20)
         .padding(.vertical, 16)
         .onAppear { isFocused = true }
+        .onChange(of: store.isStreaming) { _, isStreaming in
+            if !isStreaming { isFocused = true }
+        }
     }
 
     private func handleSubmit() {
@@ -71,6 +74,7 @@ struct InputBar: View {
             return
         }
         text = ""
+        store.systemPrompt = settings.systemPrompt
         store.addUserMessage(content)
         store.startStreaming()
         let messages = store.apiMessages

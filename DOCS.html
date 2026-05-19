@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>QuickGPT — Architecture &amp; Module Documentation</title>
+<style>
+  :root {
+    --bg: #0e1116;
+    --panel: #161a22;
+    --panel-2: #1c2230;
+    --border: #262d3b;
+    --text: #d8dee9;
+    --muted: #8893a7;
+    --accent: #78b5ff;
+    --accent-2: #a17bff;
+    --code-bg: #0a0d13;
+    --code-fg: #b6d3ff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font: 14px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif; }
+  .layout { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+  nav.toc {
+    position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto;
+    background: var(--panel); border-right: 1px solid var(--border); padding: 24px 18px;
+  }
+  nav.toc h1 {
+    font-size: 16px; margin: 0 0 4px 0;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  nav.toc .tagline { color: var(--muted); font-size: 11px; margin-bottom: 18px; }
+  nav.toc ul { list-style: none; padding: 0; margin: 0; }
+  nav.toc li { margin: 4px 0; }
+  nav.toc a { color: var(--text); text-decoration: none; font-size: 13px; display: block;
+    padding: 5px 8px; border-radius: 4px; }
+  nav.toc a:hover { background: var(--panel-2); color: var(--accent); }
+  nav.toc .group { color: var(--muted); font-size: 10px; text-transform: uppercase;
+    letter-spacing: 0.8px; margin: 14px 0 4px 8px; }
+  main { padding: 36px 48px; max-width: 920px; }
+  h1.page-title { font-size: 28px; margin: 0 0 6px 0;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .lede { color: var(--muted); margin-bottom: 28px; font-size: 15px; }
+  section { margin: 36px 0; }
+  h2 { font-size: 20px; margin: 0 0 12px 0; border-bottom: 1px solid var(--border);
+    padding-bottom: 8px; }
+  h3 { font-size: 16px; margin: 24px 0 8px 0; color: var(--accent); }
+  h4 { font-size: 13px; margin: 14px 0 6px 0; color: var(--accent-2);
+    text-transform: uppercase; letter-spacing: 0.6px; }
+  code { background: var(--code-bg); color: var(--code-fg); padding: 2px 6px;
+    border-radius: 3px; font: 12px/1.5 "SF Mono", Menlo, monospace; }
+  pre { background: var(--code-bg); color: var(--code-fg); padding: 14px 16px;
+    border-radius: 8px; border: 1px solid var(--border); overflow-x: auto;
+    font: 12px/1.55 "SF Mono", Menlo, monospace; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border);
+    vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.5px; }
+  td code { font-size: 11px; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+  .pill.model { background: rgba(120, 181, 255, 0.15); color: var(--accent); }
+  .pill.view { background: rgba(161, 123, 255, 0.18); color: var(--accent-2); }
+  .pill.service { background: rgba(120, 255, 181, 0.15); color: #78ffb5; }
+  .pill.window { background: rgba(255, 181, 120, 0.18); color: #ffb578; }
+  .pill.app { background: rgba(255, 120, 181, 0.18); color: #ff78b5; }
+  .pill.hotkey { background: rgba(255, 232, 120, 0.18); color: #ffe878; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 20px; margin: 12px 0; }
+  .card h3 { margin-top: 0; }
+  .meta { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+  .flow { background: var(--panel-2); border-radius: 8px; padding: 16px;
+    font: 12px/1.7 "SF Mono", Menlo, monospace; color: var(--text);
+    white-space: pre; overflow-x: auto; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.toc { position: static; height: auto; }
+    main { padding: 24px; }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  hr { border: 0; border-top: 1px solid var(--border); margin: 28px 0; }
+  .kbd { display: inline-block; background: var(--panel-2); border: 1px solid var(--border);
+    border-radius: 4px; padding: 1px 6px; font-family: "SF Mono", Menlo, monospace;
+    font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav class="toc">
+  <h1>QuickGPT</h1>
+  <div class="tagline">macOS menu-bar GPT launcher</div>
+  <div class="group">Top</div>
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#stack">Tech Stack</a></li>
+    <li><a href="#layout">Repo Layout</a></li>
+    <li><a href="#flow">Runtime Flow</a></li>
+  </ul>
+  <div class="group">Modules</div>
+  <ul>
+    <li><a href="#app">App</a></li>
+    <li><a href="#models">Models</a></li>
+    <li><a href="#window">Window</a></li>
+    <li><a href="#hotkey">Hotkey</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#views">Views</a></li>
+    <li><a href="#resources">Resources</a></li>
+    <li><a href="#tests">Tests</a></li>
+  </ul>
+  <div class="group">Concepts</div>
+  <ul>
+    <li><a href="#modes">Conversation Modes</a></li>
+    <li><a href="#streaming">SSE Streaming</a></li>
+    <li><a href="#persistence">Persistence</a></li>
+    <li><a href="#build">Build &amp; Run</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<h1 class="page-title">QuickGPT</h1>
+<div class="lede">
+  Lightweight macOS menu-bar app. Global hotkey summons floating, blur-backed panel for
+  one-shot or chat-style prompts against OpenAI Chat Completions API. Streams replies via
+  Server-Sent Events. Stores API key in Keychain. Built with SwiftUI + AppKit interop on
+  macOS 26 / Swift 6.
+</div>
+
+<section id="overview">
+<h2>Overview</h2>
+<div class="card">
+  <p><strong>Purpose:</strong> instant Spotlight-like access to ChatGPT. <span class="kbd">⌥ Space</span> opens an overlay; first <kbd class="kbd">↩</kbd> sends a one-shot query, a second <kbd class="kbd">↩</kbd> on empty input promotes to multi-turn chat. <kbd class="kbd">⎋</kbd> hides.</p>
+  <p><strong>Process model:</strong> single-window menu-bar app (<code>MenuBarExtra</code>) with non-activating <code>NSPanel</code> overlay floating above other apps.</p>
+  <p><strong>Activation policy:</strong> default <code>.accessory</code> (no Dock icon). Temporarily promoted to <code>.regular</code> while Settings is open, then reverted.</p>
+</div>
+</section>
+
+<section id="stack">
+<h2>Tech Stack</h2>
+<table>
+  <tr><th>Layer</th><th>Tech</th><th>Notes</th></tr>
+  <tr><td>Language</td><td>Swift 6.0</td><td>strict concurrency, <code>@MainActor</code> isolation</td></tr>
+  <tr><td>UI</td><td>SwiftUI + AppKit interop</td><td><code>NSHostingView</code>, <code>NSPanel</code>, <code>NSTextView</code></td></tr>
+  <tr><td>Target</td><td>macOS 26.0+</td><td>uses <code>@Observable</code>, <code>onKeyPress</code>, regex literals</td></tr>
+  <tr><td>State</td><td>Observation framework</td><td><code>@Observable</code> store + <code>@Bindable</code></td></tr>
+  <tr><td>Hotkey</td><td>Carbon <code>RegisterEventHotKey</code></td><td>system-wide modifier+key</td></tr>
+  <tr><td>Secrets</td><td>Keychain (Security.framework)</td><td><code>kSecClassGenericPassword</code></td></tr>
+  <tr><td>Network</td><td><code>URLSession.bytes</code></td><td>async/await streaming</td></tr>
+  <tr><td>Launch at login</td><td>ServiceManagement</td><td><code>SMAppService.mainApp</code></td></tr>
+  <tr><td>Build</td><td>XcodeGen (<code>project.yml</code>)</td><td>regenerable Xcode project</td></tr>
+</table>
+</section>
+
+<section id="layout">
+<h2>Repo Layout</h2>
+<pre>QuickGpt/
+├── project.yml                  XcodeGen spec (target + frameworks)
+├── QuickGPT.xcodeproj/          generated by XcodeGen
+├── QuickGPT/
+│   ├── App/                     entry point + delegate + notification names
+│   ├── Models/                  domain state (settings, conversation, message)
+│   ├── Window/                  NSPanel + WindowManager (centering, height anim)
+│   ├── Hotkey/                  Carbon global hotkey wrapper
+│   ├── Services/                OpenAI HTTP/SSE + Keychain + SSE parser
+│   ├── Views/                   SwiftUI: overlay, input, response, chat, settings
+│   └── Resources/Info.plist     bundle config (LSUIElement)
+├── QuickGPTTests/               XCTest target (3 unit tests)
+└── docs/                        external notes / superpowers</pre>
+</section>
+
+<section id="flow">
+<h2>Runtime Flow</h2>
+<div class="flow">launch
+  │
+  ▼
+QuickGPTApp.body  ──→  MenuBarExtra (✦)  ──→  Settings scene (lazy)
+  │
+  ▼
+AppDelegate.applicationDidFinishLaunching
+  ├─ settings.loadAPIKey()           ← Keychain
+  ├─ WindowManager()                 ← creates QuickGPTPanel (hidden)
+  ├─ panel.contentView = OverlayView ← NSHostingView wrapped
+  ├─ HotkeyManager.register(⌥Space)  ← Carbon InstallEventHandler
+  └─ if !hasAPIKey → openSettings()
+
+user presses ⌥ Space
+  │
+  ▼
+HotkeyManager handler → onActivate → AppDelegate.toggleWindow
+  │
+  ▼
+WindowManager.show → center on screen → panel.makeKeyAndOrderFront
+
+user types + ↩
+  │
+  ▼
+InputBar.handleSubmit
+  ├─ store.addUserMessage(content)
+  ├─ store.startStreaming()
+  └─ OpenAIService.stream(...)
+        │
+        ▼
+   URLSession.bytes → SSEParser.parseChunk → store.appendStreamChunk → SwiftUI redraw
+        │
+        ▼ on done
+   store.finishStreaming() → message appended
+
+user presses ⎋
+  │
+  ▼
+OverlayView.onKeyPress(.escape) → onHide → AppDelegate.hideWindow
+   ├─ if streaming → store.cancelAndStop()
+   ├─ panel.orderOut
+   └─ if mode == .oneShot → store.clear()</div>
+</section>
+
+<hr/>
+
+<section id="app">
+<h2>App <span class="pill app">App</span></h2>
+<p>Entry-point layer. Bridges SwiftUI's <code>@main</code> scene to an <code>NSApplicationDelegate</code>.</p>
+
+<div class="card">
+<h3>QuickGPTApp.swift</h3>
+<div class="meta">type: <code>App</code> · attribute: <code>@main</code></div>
+<p>Declares two scenes:</p>
+<ul>
+  <li><code>MenuBarExtra</code> — labelled "✦", renders <code>MenuBarContent</code> (Show/Hide · Settings… <span class="kbd">⌘,</span> · Quit <span class="kbd">⌘Q</span>).</li>
+  <li><code>Settings</code> — hosts <code>SettingsView</code> + invisible <code>SettingsOpener</code> view that listens for <code>.openSettingsRequested</code> and calls <code>openSettings()</code> from the environment.</li>
+</ul>
+<p>Uses <code>@NSApplicationDelegateAdaptor</code> to mount <code>AppDelegate</code>.</p>
+</div>
+
+<div class="card">
+<h3>AppDelegate.swift</h3>
+<div class="meta">type: <code>NSObject</code> · isolation: <code>@MainActor</code></div>
+<p>Owns: <code>ConversationStore</code>, <code>AppSettings</code>, <code>WindowManager</code>, <code>HotkeyManager</code>.</p>
+
+<h4>Lifecycle</h4>
+<table>
+<tr><th>Method</th><th>Effect</th></tr>
+<tr><td><code>applicationDidFinishLaunching</code></td><td>load API key, build window, register hotkey, open Settings if no key</td></tr>
+<tr><td><code>toggleWindow()</code></td><td>show or hide overlay panel</td></tr>
+<tr><td><code>showWindow()</code></td><td>delegate to <code>WindowManager.show()</code></td></tr>
+<tr><td><code>hideWindow()</code></td><td>cancel stream if running; hide panel; clear store if one-shot mode</td></tr>
+<tr><td><code>prepareForSettings()</code></td><td>flip activation policy to <code>.regular</code>; revert to <code>.accessory</code> on window close</td></tr>
+<tr><td><code>openSettings()</code></td><td>posts <code>.openSettingsRequested</code> consumed by <code>SettingsOpener</code></td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>Notifications.swift</h3>
+<p>Two app-internal notification names:</p>
+<ul>
+  <li><code>overlayHeightChanged</code> — posted by <code>OverlayView</code> preference observer; consumed by <code>WindowManager</code> to animate panel height.</li>
+  <li><code>openSettingsRequested</code> — bridge from <code>AppDelegate</code> to SwiftUI's <code>openSettings</code> environment action.</li>
+</ul>
+</div>
+</section>
+
+<section id="models">
+<h2>Models <span class="pill model">Model</span></h2>
+
+<div class="card">
+<h3>Message.swift</h3>
+<p>Immutable value type. <code>id: UUID</code>, <code>role: Role</code> (<code>.user | .assistant | .system</code>), <code>content: String</code>. Conforms to <code>Identifiable</code>, <code>Equatable</code>, <code>Sendable</code>. <code>Role</code> is a <code>String</code>-raw <code>Codable</code> enum — raw value matches OpenAI API role strings.</p>
+</div>
+
+<div class="card">
+<h3>ConversationStore.swift</h3>
+<div class="meta">type: <code>final class</code> · <code>@Observable</code> · <code>@MainActor</code></div>
+<p>Single source of truth for chat state.</p>
+
+<h4>State</h4>
+<table>
+<tr><th>Property</th><th>Purpose</th></tr>
+<tr><td><code>messages: [Message]</code></td><td>completed turns</td></tr>
+<tr><td><code>mode: ConversationMode</code></td><td><code>.oneShot</code> or <code>.chat</code></td></tr>
+<tr><td><code>isStreaming: Bool</code></td><td>true between <code>startStreaming</code> and <code>finishStreaming</code></td></tr>
+<tr><td><code>streamingContent: String</code></td><td>partial assistant content being received</td></tr>
+<tr><td><code>systemPrompt: String</code></td><td>prepended to <code>apiMessages</code> when non-empty</td></tr>
+<tr><td><code>activeStreamTask: Task&lt;Void,Never&gt;?</code></td><td>handle for cancellation</td></tr>
+</table>
+
+<h4>Behaviors</h4>
+<table>
+<tr><th>Method</th><th>Behavior</th></tr>
+<tr><td><code>addUserMessage(_:)</code></td><td>append user <code>Message</code></td></tr>
+<tr><td><code>startStreaming()</code></td><td>set flag, clear partial buffer</td></tr>
+<tr><td><code>appendStreamChunk(_:)</code></td><td>concat partial</td></tr>
+<tr><td><code>finishStreaming()</code></td><td>commit partial as assistant <code>Message</code></td></tr>
+<tr><td><code>cancelStreaming()</code></td><td>commit partial with " · stopped" suffix</td></tr>
+<tr><td><code>cancelAndStop()</code></td><td>cancel <code>activeStreamTask</code> + commit partial</td></tr>
+<tr><td><code>promoteToChat()</code></td><td>switch mode to <code>.chat</code></td></tr>
+<tr><td><code>clear()</code></td><td>cancel task, reset all state to one-shot empty</td></tr>
+</table>
+
+<h4>Derived</h4>
+<ul>
+  <li><code>apiMessages</code> → array of <code>["role":..., "content":...]</code> dicts. Prepends system prompt if set.</li>
+  <li><code>lastUserMessage</code> → most recent user content.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>AppSettings.swift</h3>
+<div class="meta">type: <code>final class</code> · <code>@Observable</code> · <code>@MainActor</code></div>
+<p>Persistent user prefs (UserDefaults-backed) + Keychain-backed API key.</p>
+
+<table>
+<tr><th>Property</th><th>Default</th><th>Storage</th></tr>
+<tr><td><code>model</code></td><td><code>"gpt-4.1"</code></td><td>UserDefaults</td></tr>
+<tr><td><code>hotkeyKeyCode</code></td><td><code>49</code> (Space)</td><td>UserDefaults</td></tr>
+<tr><td><code>hotkeyModifiers</code></td><td><code>2048</code> (option)</td><td>UserDefaults</td></tr>
+<tr><td><code>launchAtLogin</code></td><td><code>false</code></td><td>UserDefaults + <code>SMAppService.mainApp</code></td></tr>
+<tr><td><code>systemPrompt</code></td><td><code>""</code></td><td>UserDefaults</td></tr>
+<tr><td><code>apiKey</code></td><td><code>""</code></td><td>Keychain (loaded by <code>loadAPIKey</code>)</td></tr>
+</table>
+<p><strong>Note:</strong> Carbon-free integer constants (<code>2048 = optionKey</code>) sidestep needing Carbon in <code>AppSettings</code>.</p>
+<p>API key getters: <code>hasAPIKey</code>; setters: <code>saveAPIKey</code>, <code>clearAPIKey</code> via <code>KeychainService</code>.</p>
+</div>
+</section>
+
+<section id="window">
+<h2>Window <span class="pill window">Window</span></h2>
+
+<div class="card">
+<h3>QuickGPTPanel.swift</h3>
+<p>Subclass of <code>NSPanel</code>. Style: <code>.borderless</code>, <code>.nonactivatingPanel</code>, <code>.fullSizeContentView</code>. Floating level, transparent, shadowed, draggable by background. Joins all spaces + full-screen aux. Overrides <code>canBecomeKey = true</code>, <code>canBecomeMain = false</code> so it accepts keyboard without stealing app activation.</p>
+<p>Fixed width: <code>720pt</code>. Initial height: <code>64pt</code>.</p>
+</div>
+
+<div class="card">
+<h3>WindowManager.swift</h3>
+<p>Owns one <code>QuickGPTPanel</code> + an <code>overlayHeightChanged</code> observer. Wraps SwiftUI content in <code>NSHostingView</code> forced to dark appearance.</p>
+<table>
+<tr><th>API</th><th>Effect</th></tr>
+<tr><td><code>setContent(_:)</code></td><td>install SwiftUI root view as the panel's contentView</td></tr>
+<tr><td><code>show()</code></td><td>center, <code>makeKeyAndOrderFront</code>, set <code>isVisible</code></td></tr>
+<tr><td><code>hide()</code></td><td><code>orderOut</code></td></tr>
+<tr><td><code>center()</code></td><td>position relative to <code>NSScreen.main.visibleFrame</code></td></tr>
+<tr><td><code>updateHeight(_:)</code></td><td>animate setFrame (0.18s ease-in-out) keeping centered</td></tr>
+</table>
+<p>Height changes are driven by SwiftUI <code>GeometryReader</code> + <code>PreferenceKey</code> (<code>ViewHeightKey</code>) in <code>OverlayView</code>, posted through <code>NotificationCenter</code> with <code>min</code> floor of 64pt.</p>
+</div>
+</section>
+
+<section id="hotkey">
+<h2>Hotkey <span class="pill hotkey">Hotkey</span></h2>
+
+<div class="card">
+<h3>HotkeyManager.swift</h3>
+<p>Thin Carbon wrapper. Registers one global hotkey via <code>RegisterEventHotKey</code> and installs an <code>EventHandler</code> at the application event target.</p>
+
+<table>
+<tr><th>API</th><th>Behavior</th></tr>
+<tr><td><code>onActivate: (() -&gt; Void)?</code></td><td>callback fired on hotkey press</td></tr>
+<tr><td><code>register(keyCode:modifiers:)</code></td><td>unregister + install handler + <code>RegisterEventHotKey</code></td></tr>
+<tr><td><code>unregister()</code></td><td><code>UnregisterEventHotKey</code> + <code>RemoveEventHandler</code></td></tr>
+</table>
+
+<p>Signature/id <code>0x51475054</code> ("QGPT"). C-callback recovers the manager via <code>Unmanaged&lt;HotkeyManager&gt;.fromOpaque</code> and dispatches <code>onActivate</code> back to the main queue. Uses <code>nonisolated(unsafe)</code> for the two C pointer ivars.</p>
+</div>
+</section>
+
+<section id="services">
+<h2>Services <span class="pill service">Service</span></h2>
+
+<div class="card">
+<h3>OpenAIService.swift</h3>
+<p><code>Sendable</code> service. Two endpoints:</p>
+<ul>
+  <li><code>fetchModels(apiKey:)</code> → <code>GET /v1/models</code>; filters to chat-capable IDs (<code>gpt-</code>, <code>o1</code>, <code>o3</code>, <code>o4</code> prefixes) and excludes audio/embed/etc. Returns descending-sorted list.</li>
+  <li><code>stream(apiKey:model:messages:onChunk:onError:onDone:)</code> → <code>POST /v1/chat/completions</code> with <code>stream: true</code>. Iterates <code>URLSession.shared.bytes(for:).lines</code>, runs each through <code>SSEParser</code>. Returns the spawned <code>Task</code> for cancellation.</li>
+</ul>
+
+<h4>Error Mapping</h4>
+<table>
+<tr><th>Condition</th><th>Surface</th></tr>
+<tr><td>401</td><td>"Invalid API key — check Settings"</td></tr>
+<tr><td>429</td><td>"Rate limited — try again shortly"</td></tr>
+<tr><td>other non-200</td><td>"Something went wrong · Retry ↩"</td></tr>
+<tr><td><code>URLError</code> network family</td><td>"No connection"</td></tr>
+<tr><td><code>CancellationError</code></td><td>silent (store handles)</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>SSEParser.swift</h3>
+<p>Pure function <code>parseChunk(_:) -&gt; String?</code> reads one SSE line. Skips lines lacking <code>data: </code> prefix and the terminal <code>[DONE]</code> sentinel. Decodes JSON shaped <code>{choices: [{delta: {content: String?}}]}</code> and returns the first delta's content. No streaming state.</p>
+</div>
+
+<div class="card">
+<h3>KeychainService.swift</h3>
+<p>Stateless enum wrapping Security framework <code>kSecClassGenericPassword</code> items.</p>
+<table>
+<tr><th>Method</th><th>Effect</th></tr>
+<tr><td><code>saveAPIKey(_:service:)</code></td><td>delete existing item then <code>SecItemAdd</code> with <code>kSecAttrAccessibleWhenUnlockedThisDeviceOnly</code></td></tr>
+<tr><td><code>loadAPIKey(service:)</code></td><td><code>SecItemCopyMatching</code>; throws <code>itemNotFound</code>/<code>unexpectedData</code>/<code>unhandledError</code></td></tr>
+<tr><td><code>deleteAPIKey(service:)</code></td><td><code>SecItemDelete</code> (tolerates not-found)</td></tr>
+</table>
+<p>Service: <code>com.quickgpt.app</code> · account: <code>openai-api-key</code>. Service is injectable so tests can use isolated keychain entries.</p>
+</div>
+</section>
+
+<section id="views">
+<h2>Views <span class="pill view">View</span></h2>
+
+<div class="card">
+<h3>OverlayView.swift</h3>
+<p>Root content of the panel. Switches layout by <code>store.mode</code>:</p>
+
+<h4>Chat mode</h4>
+<pre>ChatModeHeader → GlassDivider → ChatHistoryView → GlassDivider → InputBar</pre>
+
+<h4>One-shot mode</h4>
+<pre>InputBar → (if response exists) GlassDivider → ResponseView</pre>
+
+<p>Common chrome: 720pt fixed width, <code>.ultraThinMaterial</code> background, 20pt corner radius, forced dark color scheme. <code>fixedSize(vertical: true)</code> lets the panel grow with content. Height is reported up via <code>ViewHeightKey</code> preference; <code>onKeyPress(.escape)</code> calls <code>onHide</code>.</p>
+
+<p><strong>GlassDivider</strong>: horizontal 1pt gradient line (clear → faint white → clear).</p>
+<p><strong>ChatModeHeader</strong>: blue "Chat" pill + faint "Clear ×" button calling <code>store.clear()</code>.</p>
+</div>
+
+<div class="card">
+<h3>InputBar.swift</h3>
+<p>Top-of-overlay row: gradient ✦ icon · borderless <code>TextField</code> · status indicator.</p>
+
+<h4>Submit semantics</h4>
+<table>
+<tr><th>Condition</th><th>Action</th></tr>
+<tr><td>text empty + assistant reply exists + one-shot</td><td>promote to chat (no send)</td></tr>
+<tr><td>text non-empty + one-shot + assistant reply exists</td><td>promote to chat then send</td></tr>
+<tr><td>text non-empty otherwise</td><td>send</td></tr>
+<tr><td>send without API key</td><td>inline notice "Add your API key in Settings ⌘,"</td></tr>
+</table>
+
+<p>On send: copies <code>settings.systemPrompt</code> into store, appends user message, starts streaming via <code>OpenAIService.stream</code>, captures the returned task in <code>store.activeStreamTask</code>. Callbacks weakly capture the store.</p>
+
+<p><strong>HintBar</strong>: small <code>↩</code>/<code>⎋</code> pills with contextual labels (send/chat/close).</p>
+<p><strong>LoadingDots</strong>: three dots cycling on a 0.4s timer while streaming.</p>
+</div>
+
+<div class="card">
+<h3>ResponseView.swift</h3>
+<p>One-shot mode response renderer. Selects display text: live <code>streamingContent</code> while streaming, otherwise the last assistant message. Scroll view (max 420pt) auto-pins to bottom. Hover-revealed copy-to-clipboard button in top-right.</p>
+
+<h4>MarkdownView (in same file)</h4>
+<p>Lightweight markdown renderer used by both <code>ResponseView</code> and <code>AssistantBubble</code>.</p>
+<ul>
+  <li>Splits on <code>```</code> fences → alternating <code>.prose</code> / <code>.code</code> segments.</li>
+  <li>For prose: regex literals <code>/\*\*(.+?)\*\*/</code> and <code>/`([^`]+)`/</code> produce an <code>AttributedString</code> with bold and inline-code styling.</li>
+  <li>For code: hands off to <code>CodeBlockView</code> wrapped in a dark rounded panel.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>ChatHistoryView.swift</h3>
+<p><code>ScrollView</code> + <code>LazyVStack</code> rendering bubbles for each <code>Message</code>:</p>
+<ul>
+  <li><strong>UserBubble</strong>: right-aligned, blue translucent fill, asymmetric corner radii.</li>
+  <li><strong>AssistantBubble</strong>: left-aligned <code>MarkdownView</code>; hover-reveals copy button.</li>
+  <li><strong>System</strong>: not rendered.</li>
+</ul>
+<p>Auto-scrolls: to <code>"streaming"</code> on <code>streamingContent</code> change, to the last message on <code>messages.count</code> change. Max height 360pt.</p>
+</div>
+
+<div class="card">
+<h3>CodeBlockView.swift</h3>
+<p><code>NSViewRepresentable</code> wrapping a non-editable <code>NSTextView</code> inside an <code>NSScrollView</code>. Horizontal scroll, monospaced 12pt, blue-tinted text on a translucent black background. Used because SwiftUI's <code>Text</code> doesn't give per-line horizontal scrolling for long code rows.</p>
+</div>
+
+<div class="card">
+<h3>SettingsView.swift</h3>
+<p>Standard SwiftUI <code>Form</code> (<code>.grouped</code> style), 460pt wide.</p>
+
+<h4>Sections</h4>
+<ul>
+  <li><strong>OpenAI</strong>: secure/visible API-key field, Save button with <em>Saved</em>/<em>error</em> feedback, model picker (8 hardcoded fallbacks; replaced by live list once fetched), refresh button calling <code>OpenAIService.fetchModels</code>.</li>
+  <li><strong>Hotkey</strong>: read-only display "⌥ Space" (capture UI not yet implemented).</li>
+  <li><strong>General</strong>: launch-at-login toggle (drives <code>SMAppService</code>), multi-line system-prompt editor.</li>
+</ul>
+
+<p>On appear: if a key already exists, fills the field with the placeholder mask <code>••••••••••••••••</code> so the actual secret isn't displayed.</p>
+</div>
+</section>
+
+<section id="resources">
+<h2>Resources</h2>
+<div class="card">
+<h3>Info.plist</h3>
+<p>Bundle config. Notably must set <code>LSUIElement = true</code> so the app runs as accessory (menu-bar only, no Dock icon, no main menu) by default — <code>AppDelegate</code> still flips activation policy temporarily for the Settings window.</p>
+</div>
+</section>
+
+<section id="tests">
+<h2>Tests</h2>
+<div class="card">
+<h3>QuickGPTTests/</h3>
+<table>
+<tr><th>File</th><th>Coverage</th></tr>
+<tr><td><code>ConversationStoreTests.swift</code></td><td>message append, streaming lifecycle, cancel-with-partial, clear, apiMessages with/without system prompt, promoteToChat</td></tr>
+<tr><td><code>KeychainServiceTests.swift</code></td><td>round-trip save/load/delete against a unique per-test service id</td></tr>
+<tr><td><code>SSEParserTests.swift</code></td><td>data-line parsing, <code>[DONE]</code> sentinel, malformed inputs</td></tr>
+</table>
+<p>XCTest bundle, depends on the <code>QuickGPT</code> target. No mocking of <code>URLSession</code> — the <code>OpenAIService</code> path is exercised indirectly via the parser.</p>
+</div>
+</section>
+
+<hr/>
+
+<section id="modes">
+<h2>Conversation Modes</h2>
+<div class="grid-2">
+  <div class="card">
+    <h3>One-shot (default)</h3>
+    <p>Single Q&amp;A. Hiding the panel clears the store. Pressing <kbd class="kbd">↩</kbd> on empty input after a reply promotes to chat (keeps history visible).</p>
+    <p>UI: <code>InputBar</code> on top, <code>ResponseView</code> below when answer present.</p>
+  </div>
+  <div class="card">
+    <h3>Chat</h3>
+    <p>Persistent multi-turn while the panel is open. <code>ChatHistoryView</code> stacks bubbles; "Clear ×" resets back to one-shot empty.</p>
+    <p>Hiding the panel does <strong>not</strong> clear chat history. Closing only clears for one-shot.</p>
+  </div>
+</div>
+</section>
+
+<section id="streaming">
+<h2>SSE Streaming</h2>
+<div class="card">
+<p>Flow per turn:</p>
+<ol>
+  <li><code>InputBar.send</code> builds OpenAI request from <code>store.apiMessages</code> (system prompt + history).</li>
+  <li><code>OpenAIService.stream</code> issues <code>POST</code> and consumes <code>asyncBytes.lines</code>.</li>
+  <li>Each line → <code>SSEParser.parseChunk</code> → optional content string.</li>
+  <li>Content → <code>onChunk</code> → <code>store.appendStreamChunk</code> → SwiftUI redraws bubbles.</li>
+  <li>End of stream / <code>[DONE]</code> → <code>onDone</code> → <code>store.finishStreaming</code> commits the assistant message.</li>
+  <li>Hiding mid-stream → <code>store.cancelAndStop()</code> → <code>activeStreamTask.cancel()</code> → <code>CancellationError</code> exits the loop quietly. Partial content stored with " · stopped" suffix.</li>
+</ol>
+<p>Concurrency: <code>OpenAIService</code> is <code>Sendable</code>; callbacks are <code>@MainActor @Sendable</code> closures that mutate the <code>@MainActor</code> store safely.</p>
+</div>
+</section>
+
+<section id="persistence">
+<h2>Persistence</h2>
+<table>
+<tr><th>Item</th><th>Store</th></tr>
+<tr><td>API key</td><td>Keychain (<code>kSecClassGenericPassword</code>, this-device-only)</td></tr>
+<tr><td>Model selection</td><td>UserDefaults <code>model</code></td></tr>
+<tr><td>Hotkey</td><td>UserDefaults <code>hotkeyKeyCode</code> + <code>hotkeyModifiers</code></td></tr>
+<tr><td>Launch at login</td><td>UserDefaults flag + <code>SMAppService.mainApp</code> registration</td></tr>
+<tr><td>System prompt</td><td>UserDefaults <code>systemPrompt</code></td></tr>
+<tr><td>Messages / chat history</td><td>in-memory only (not persisted across launches)</td></tr>
+</table>
+</section>
+
+<section id="build">
+<h2>Build &amp; Run</h2>
+<div class="card">
+<h4>Requirements</h4>
+<ul>
+  <li>macOS 26.0+, Swift 6.0 toolchain (Xcode matching)</li>
+  <li><code>xcodegen</code> CLI (Homebrew: <code>brew install xcodegen</code>)</li>
+</ul>
+<h4>Workflow</h4>
+<pre>xcodegen generate        # regenerates QuickGPT.xcodeproj from project.yml
+open QuickGPT.xcodeproj  # build &amp; run target "QuickGPT"</pre>
+<h4>Linked frameworks (per project.yml)</h4>
+<ul>
+  <li><code>Carbon.framework</code> — hotkey registration</li>
+  <li><code>ServiceManagement.framework</code> — launch-at-login</li>
+</ul>
+<h4>First-run</h4>
+<p>App opens Settings automatically if no API key is found in Keychain. Paste an <code>sk-...</code> key, Save, optionally click refresh to populate the live model list, then dismiss Settings.</p>
+</div>
+</section>
+
+</main>
+</div>
+</body>
+</html>

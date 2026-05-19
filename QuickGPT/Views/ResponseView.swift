@@ -5,23 +5,49 @@ struct ResponseView: View {
     var store: ConversationStore
     var onHide: () -> Void
 
+    @State private var isHovered = false
+    @State private var copied = false
+
     private var displayText: String {
         if store.isStreaming { return store.streamingContent }
         return store.messages.last(where: { $0.role == .assistant })?.content ?? ""
     }
 
     var body: some View {
-        ScrollViewReader { proxy in
-            ScrollView {
-                MarkdownView(text: displayText)
-                    .padding(.horizontal, 20)
-                    .padding(.vertical, 16)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .id("bottom")
+        ZStack(alignment: .topTrailing) {
+            ScrollViewReader { proxy in
+                ScrollView {
+                    MarkdownView(text: displayText)
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 16)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .id("bottom")
+                }
+                .frame(maxHeight: 420)
+                .onChange(of: displayText) { _, _ in
+                    withAnimation { proxy.scrollTo("bottom", anchor: .bottom) }
+                }
             }
-            .frame(maxHeight: 420)
-            .onChange(of: displayText) { _, _ in
-                withAnimation { proxy.scrollTo("bottom", anchor: .bottom) }
+
+            if !store.isStreaming && !displayText.isEmpty {
+                Button {
+                    NSPasteboard.general.clearContents()
+                    NSPasteboard.general.setString(displayText, forType: .string)
+                    copied = true
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { copied = false }
+                } label: {
+                    Image(systemName: copied ? "checkmark" : "doc.on.doc")
+                        .font(.system(size: 11))
+                        .foregroundStyle(copied ? Color.green.opacity(0.9) : Color.white.opacity(0.5))
+                        .frame(width: 24, height: 24)
+                        .background(Color.white.opacity(isHovered ? 0.12 : 0.05))
+                        .clipShape(RoundedRectangle(cornerRadius: 6))
+                }
+                .buttonStyle(.plain)
+                .opacity(isHovered || copied ? 1 : 0.25)
+                .animation(.easeInOut(duration: 0.15), value: isHovered)
+                .padding(8)
+                .onHover { isHovered = $0 }
             }
         }
     }

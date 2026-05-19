@@ -7,28 +7,28 @@ struct OverlayView: View {
     var onHide: () -> Void
 
     var body: some View {
-        GlassEffectContainer {
-            VStack(spacing: 0) {
-                if store.mode == .chat {
-                    ChatModeHeader(onClear: { store.clear() })
+        VStack(spacing: 0) {
+            if store.mode == .chat {
+                ChatModeHeader(onClear: { store.clear() })
+                GlassDivider()
+                ChatHistoryView(
+                    messages: store.messages,
+                    streamingContent: store.streamingContent,
+                    isStreaming: store.isStreaming
+                )
+                GlassDivider()
+                InputBar(store: store, settings: settings, onHide: onHide)
+            } else {
+                InputBar(store: store, settings: settings, onHide: onHide)
+                if hasResponse {
                     GlassDivider()
-                    ChatHistoryView(
-                        messages: store.messages,
-                        streamingContent: store.streamingContent,
-                        isStreaming: store.isStreaming
-                    )
-                    GlassDivider()
-                    InputBar(store: store, settings: settings, onHide: onHide)
-                } else {
-                    InputBar(store: store, settings: settings, onHide: onHide)
-                    if hasResponse {
-                        GlassDivider()
-                        ResponseView(store: store, onHide: onHide)
-                    }
+                    ResponseView(store: store, onHide: onHide)
                 }
             }
         }
-        .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 20))
+        .background(.ultraThinMaterial)
+        .clipShape(RoundedRectangle(cornerRadius: 20))
+        .environment(\.colorScheme, .dark)
         .frame(width: 720)
         .fixedSize(horizontal: false, vertical: true)
         .background(

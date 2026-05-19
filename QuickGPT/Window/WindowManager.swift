@@ -27,7 +27,9 @@ final class WindowManager {
     }
 
     func setContent<V: View>(_ view: V) {
-        panel.contentView = NSHostingView(rootView: view)
+        let hv = NSHostingView(rootView: view.preferredColorScheme(.dark))
+        hv.appearance = NSAppearance(named: .darkAqua)
+        panel.contentView = hv
     }
 
     func show() {

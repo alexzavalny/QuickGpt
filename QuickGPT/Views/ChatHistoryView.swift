@@ -68,8 +68,11 @@ private struct UserBubble: View {
 
 private struct AssistantBubble: View {
     let content: String
+    @State private var isHovered = false
+    @State private var copied = false
+
     var body: some View {
-        HStack {
+        HStack(alignment: .top, spacing: 6) {
             MarkdownView(text: content)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 9)
@@ -85,7 +88,26 @@ private struct AssistantBubble: View {
                     )
                     .stroke(Color.white.opacity(0.09), lineWidth: 1)
                 )
-            Spacer(minLength: 60)
+
+            Button {
+                NSPasteboard.general.clearContents()
+                NSPasteboard.general.setString(content, forType: .string)
+                copied = true
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { copied = false }
+            } label: {
+                Image(systemName: copied ? "checkmark" : "doc.on.doc")
+                    .font(.system(size: 11))
+                    .foregroundStyle(copied ? Color.green.opacity(0.9) : Color.white.opacity(0.5))
+                    .frame(width: 24, height: 24)
+                    .background(Color.white.opacity(isHovered ? 0.12 : 0.05))
+                    .clipShape(RoundedRectangle(cornerRadius: 6))
+            }
+            .buttonStyle(.plain)
+            .opacity(isHovered || copied ? 1 : 0.25)
+            .animation(.easeInOut(duration: 0.15), value: isHovered)
+
+            Spacer(minLength: 30)
         }
+        .onHover { isHovered = $0 }
     }
 }
