@@ -5,7 +5,7 @@ import ServiceManagement
 @Observable
 @MainActor
 final class AppSettings {
-    var model: String = UserDefaults.standard.string(forKey: "model") ?? "gpt-4o" {
+    var model: String = UserDefaults.standard.string(forKey: "model") ?? "gpt-4.1" {
         didSet { UserDefaults.standard.set(model, forKey: "model") }
     }
 

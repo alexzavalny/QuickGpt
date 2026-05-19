@@ -7,19 +7,43 @@ struct QuickGPTApp: App {
 
     var body: some Scene {
         MenuBarExtra {
-            Button("Show / Hide") { delegate.toggleWindow() }
-            Divider()
-            SettingsLink { Text("Settings…") }
-                .keyboardShortcut(",", modifiers: .command)
-            Divider()
-            Button("Quit QuickGPT") { NSApplication.shared.terminate(nil) }
-                .keyboardShortcut("q", modifiers: .command)
+            MenuBarContent(delegate: delegate)
         } label: {
             Text("✦").font(.system(size: 13, weight: .medium))
         }
 
         Settings {
             SettingsView(settings: delegate.settings)
+                .background(SettingsOpener())
         }
+    }
+}
+
+private struct SettingsOpener: View {
+    @Environment(\.openSettings) private var openSettings
+
+    var body: some View {
+        Color.clear.frame(width: 0, height: 0)
+            .onReceive(NotificationCenter.default.publisher(for: .openSettingsRequested)) { _ in
+                openSettings()
+            }
+    }
+}
+
+private struct MenuBarContent: View {
+    var delegate: AppDelegate
+    @Environment(\.openSettings) private var openSettings
+
+    var body: some View {
+        Button("Show / Hide") { delegate.toggleWindow() }
+        Divider()
+        Button("Settings…") {
+            delegate.prepareForSettings()
+            openSettings()
+        }
+        .keyboardShortcut(",", modifiers: .command)
+        Divider()
+        Button("Quit QuickGPT") { NSApplication.shared.terminate(nil) }
+            .keyboardShortcut("q", modifiers: .command)
     }
 }

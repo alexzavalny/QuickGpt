@@ -26,9 +26,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         )
 
         if !settings.hasAPIKey {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-                NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
-            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { self.openSettings() }
         }
     }
 
@@ -44,5 +42,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if store.isStreaming { store.cancelAndStop() }
         windowManager.hide()
         if store.mode == .oneShot { store.clear() }
+    }
+
+    func prepareForSettings() {
+        if windowManager.isVisible { hideWindow() }
+        NSApp.setActivationPolicy(.regular)
+        NSApp.activate(ignoringOtherApps: true)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
+            let panel = self.windowManager.panel
+            if let win = NSApp.windows.first(where: { $0 !== panel && $0.canBecomeKey }) {
+                win.orderFrontRegardless()
+                NotificationCenter.default.addObserver(
+                    forName: NSWindow.willCloseNotification, object: win, queue: .main
+                ) { _ in NSApp.setActivationPolicy(.accessory) }
+            }
+        }
+    }
+
+    func openSettings() {
+        prepareForSettings()
+        NotificationCenter.default.post(name: .openSettingsRequested, object: nil)
     }
 }

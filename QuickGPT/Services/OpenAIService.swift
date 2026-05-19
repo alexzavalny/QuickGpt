@@ -23,6 +23,26 @@ private struct OpenAIRequest: Encodable {
 
 final class OpenAIService: Sendable {
     private let baseURL = URL(string: "https://api.openai.com/v1/chat/completions")!
+    private let modelsURL = URL(string: "https://api.openai.com/v1/models")!
+
+    func fetchModels(apiKey: String) async throws -> [String] {
+        var request = URLRequest(url: modelsURL)
+        request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
+        let (data, response) = try await URLSession.shared.data(for: request)
+        guard (response as? HTTPURLResponse)?.statusCode == 200 else {
+            throw OpenAIError.invalidResponse((response as? HTTPURLResponse)?.statusCode ?? 0)
+        }
+        struct ModelsResponse: Decodable { struct Model: Decodable { let id: String }; let data: [Model] }
+        let decoded = try JSONDecoder().decode(ModelsResponse.self, from: data)
+        let excluded = ["embed", "whisper", "tts", "dall-e", "moderation", "realtime", "audio", "transcribe", "search"]
+        return decoded.data
+            .map(\.id)
+            .filter { id in
+                (id.hasPrefix("gpt-") || id.hasPrefix("o1") || id.hasPrefix("o3") || id.hasPrefix("o4"))
+                && !excluded.contains(where: { id.contains($0) })
+            }
+            .sorted { $0 > $1 }
+    }
 
     func stream(
         apiKey: String,

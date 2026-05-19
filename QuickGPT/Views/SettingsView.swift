@@ -7,6 +7,10 @@ struct SettingsView: View {
     @State private var apiKeyInput = ""
     @State private var showKey = false
     @State private var saveStatus: SaveStatus = .idle
+    @State private var availableModels: [String] = []
+    @State private var isLoadingModels = false
+
+    private let openAI = OpenAIService()
 
     enum SaveStatus { case idle, saved, error(String) }
 
@@ -38,11 +42,37 @@ struct SettingsView: View {
                         EmptyView()
                     }
                 }
-                Picker("Model", selection: $settings.model) {
-                    Text("GPT-4o").tag("gpt-4o")
-                    Text("GPT-4o mini").tag("gpt-4o-mini")
-                    Text("GPT-4.1").tag("gpt-4.1")
-                    Text("GPT-4.1 mini").tag("gpt-4.1-mini")
+                HStack {
+                    Picker("Model", selection: $settings.model) {
+                        if availableModels.isEmpty {
+                            Text("GPT-4.1").tag("gpt-4.1")
+                            Text("GPT-4.1 mini").tag("gpt-4.1-mini")
+                            Text("GPT-4.1 nano").tag("gpt-4.1-nano")
+                            Divider()
+                            Text("o4-mini").tag("o4-mini")
+                            Text("o3").tag("o3")
+                            Text("o3-mini").tag("o3-mini")
+                            Divider()
+                            Text("GPT-4o").tag("gpt-4o")
+                            Text("GPT-4o mini").tag("gpt-4o-mini")
+                        } else {
+                            ForEach(availableModels, id: \.self) { id in
+                                Text(id).tag(id)
+                            }
+                        }
+                    }
+                    Button {
+                        Task { await refreshModels() }
+                    } label: {
+                        if isLoadingModels {
+                            ProgressView().controlSize(.small)
+                        } else {
+                            Image(systemName: "arrow.clockwise")
+                        }
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(isLoadingModels || !settings.hasAPIKey)
+                    .help(settings.hasAPIKey ? "Fetch models from OpenAI" : "Add API key first")
                 }
             }
 
@@ -76,6 +106,17 @@ struct SettingsView: View {
     }
 
     private let placeholderMask = "••••••••••••••••"
+
+    private func refreshModels() async {
+        guard settings.hasAPIKey else { return }
+        isLoadingModels = true
+        defer { isLoadingModels = false }
+        do {
+            availableModels = try await openAI.fetchModels(apiKey: settings.apiKey)
+        } catch {
+            // keep current list on failure
+        }
+    }
 
     private func saveAPIKey() {
         saveStatus = .idle
