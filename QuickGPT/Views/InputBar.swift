@@ -15,7 +15,8 @@ struct InputBar: View {
     @State private var text = ""
     @State private var activePromptID: UUID?
     @State private var promptPickerSelection = 0
-    @State private var backspaceMonitor: Any?
+    @State private var pickerQuery: String? = nil
+    @State private var keyMonitor: Any?
     @FocusState private var isFocused: Bool
     private let openAI = OpenAIService()
 
@@ -59,30 +60,8 @@ struct InputBar: View {
                             .focused($isFocused)
                             .disabled(store.isStreaming)
                             .onSubmit { handleSubmit() }
-                            .onKeyPress(.return) {
-                                guard isPromptPickerActive else { return .ignored }
-                                selectPromptFromPicker()
-                                return .handled
-                            }
-                            .onKeyPress(.downArrow) {
-                                guard isPromptPickerActive else { return .ignored }
-                                movePromptPickerSelection(delta: 1)
-                                return .handled
-                            }
-                            .onKeyPress(.upArrow) {
-                                guard isPromptPickerActive else { return .ignored }
-                                movePromptPickerSelection(delta: -1)
-                                return .handled
-                            }
-                            .onKeyPress(.escape) {
-                                guard isPromptPickerActive else { return .ignored }
-                                text = ""
-                                return .handled
-                            }
-                            .onChange(of: text) { _, _ in
-                                if isPromptPickerActive {
-                                    promptPickerSelection = 0
-                                }
+                            .onChange(of: pickerQuery) { _, _ in
+                                promptPickerSelection = 0
                             }
                     }
 
@@ -92,7 +71,7 @@ struct InputBar: View {
                             selection: promptPickerSelection,
                             onSelect: { item in
                                 activePromptID = item.id
-                                text = ""
+                                pickerQuery = nil
                             }
                         )
                         .padding(.top, 26)
@@ -110,31 +89,73 @@ struct InputBar: View {
         .padding(.vertical, 16)
         .onAppear {
             isFocused = true
-            installBackspaceMonitor()
+            installKeyMonitor()
         }
-        .onDisappear { removeBackspaceMonitor() }
+        .onDisappear { removeKeyMonitor() }
         .onChange(of: store.isStreaming) { _, isStreaming in
             if !isStreaming { isFocused = true }
         }
     }
 
-    private func installBackspaceMonitor() {
-        guard backspaceMonitor == nil else { return }
-        backspaceMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
-            guard event.keyCode == 51,
-                  isFocused,
-                  text.isEmpty,
-                  activePromptID != nil
-            else { return event }
-            activePromptID = nil
-            return nil
+    private func installKeyMonitor() {
+        guard keyMonitor == nil else { return }
+        keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
+            guard isFocused, !store.isStreaming else { return event }
+            if event.modifierFlags.contains(.command) { return event }
+
+            let chars = event.charactersIgnoringModifiers ?? ""
+
+            if var query = pickerQuery {
+                switch event.keyCode {
+                case 51: // backspace
+                    if query.isEmpty {
+                        pickerQuery = nil
+                    } else {
+                        query.removeLast()
+                        pickerQuery = query
+                    }
+                    return nil
+                case 53: // escape
+                    pickerQuery = nil
+                    return nil
+                case 36, 76: // return / numpad enter
+                    selectPromptFromPicker()
+                    return nil
+                case 125: // down arrow
+                    movePromptPickerSelection(delta: 1)
+                    return nil
+                case 126: // up arrow
+                    movePromptPickerSelection(delta: -1)
+                    return nil
+                default:
+                    if chars.count == 1,
+                       let scalar = chars.unicodeScalars.first,
+                       scalar.value >= 0x20, scalar.value < 0x7F {
+                        query.append(chars)
+                        pickerQuery = query
+                    }
+                    return nil
+                }
+            }
+
+            if chars == "/" && text.isEmpty {
+                pickerQuery = ""
+                return nil
+            }
+
+            if event.keyCode == 51 && text.isEmpty && activePromptID != nil {
+                activePromptID = nil
+                return nil
+            }
+
+            return event
         }
     }
 
-    private func removeBackspaceMonitor() {
-        if let m = backspaceMonitor {
+    private func removeKeyMonitor() {
+        if let m = keyMonitor {
             NSEvent.removeMonitor(m)
-            backspaceMonitor = nil
+            keyMonitor = nil
         }
     }
 
@@ -144,12 +165,11 @@ struct InputBar: View {
     }
 
     private var isPromptPickerActive: Bool {
-        !store.isStreaming && text.hasPrefix("/")
+        !store.isStreaming && pickerQuery != nil
     }
 
     private var promptPickerQuery: String {
-        guard isPromptPickerActive else { return "" }
-        return String(text.dropFirst()).trimmingCharacters(in: .whitespacesAndNewlines)
+        (pickerQuery ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     private var promptPickerItems: [PromptPickerItem] {
@@ -186,7 +206,7 @@ struct InputBar: View {
         let clampedIndex = min(max(promptPickerSelection, 0), promptPickerItems.count - 1)
         let selected = promptPickerItems[clampedIndex]
         activePromptID = selected.id
-        text = ""
+        pickerQuery = nil
     }
 
     private func handleSubmit() {
