@@ -1,2 +1,6 @@
 .superpowers/
 *.xcuserstate
+build/
+dist/
+*.xcuserdata*
+QuickGPT.xcodeproj/xcuserdata/
